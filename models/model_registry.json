@@ -1,0 +1,24 @@
+[
+  {
+    "version": "model_v1",
+    "status": "active",
+    "trained_at_utc": "2026-12-19T20:10:42.749702+00:00",
+    "model_type": "Linear Regression",
+    "mae": 20.226241896954956,
+    "baseline_mae": 24.018340046029916,
+    "dataset_rows": 391,
+    "train_period": [
+      "2025-06-12",
+      "2026-09-15"
+    ],
+    "test_period": [
+      "2026-09-16",
+      "2026-12-03"
+    ],
+    "file_saved": true,
+    "file": "models/candidates/model_v1.joblib",
+    "previous_status": "candidate_pending_review",
+    "activated_at_utc": "2026-12-19T21:28:54.834639+00:00",
+    "active_file": "models/active/model.joblib"
+  }
+]

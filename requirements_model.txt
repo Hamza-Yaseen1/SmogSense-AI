@@ -1,0 +1,10 @@
+# Exact versions used to train and test the model.
+# The backend must use matching versions, otherwise the saved model may not load.
+# If you upgrade these versions, retrain and retest the model first.
+scikit-learn==1.6.1
+joblib==1.5.3
+pandas==2.2.3
+numpy==2.3.5
+# Needed only to rerun Script 1 (data download). Model loading/training does not need it.
+requests==2.33.0
+# Python version used for training: 3.13.18

@@ -1,0 +1,66 @@
+# Secrets and local environment files.
+# Real .env files must never go to GitHub. Example templates are allowed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python (backend / scripts)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node / Next.js (frontend)
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+.cache/
+
+# Local records that should not go to GitHub.
+# IMPORTANT: do NOT ignore clean_daily_data.csv or active model files.
+# The deployed backend needs both of them.
+smogsense_dataset_lahore/raw_archive/
+smogsense_dataset_lahore/training_data.csv
+smogsense_dataset_*/raw_archive/
+smogsense_dataset_*/training_data.csv
+uploads/
+image-search/
+preview_*.png
+*.zip
+
+# Arshi-only offline tools and local records (keep in VS/local only, do not push to GitHub)
+extract_lahore_dataset.py
+train_model.py
+make_smog_pdf.py
+linkedin_post_bold.txt
+check_model.py
+backups/
+
+# Brief PDF already uploaded by Hamza in this repo — never upload again from local copy.
+SmogSense_AI_Project_Brief_Forge_Hack_2026.pdf
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
