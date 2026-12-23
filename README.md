@@ -36,7 +36,6 @@ Extract this zip in VS Code. This single zip is the whole project folder.
 | `extract_lahore_dataset.py` | Script 1 (Arshi only, local): builds the dataset from the public OpenAQ archive and Open-Meteo weather. |
 | `train_model.py` | Script 2 (Arshi only, local): compares baseline, Linear Regression, and Random Forest; saves the winner as a candidate. |
 | `SmogSense_AI_Project_Brief_Forge_Hack_2026.pdf` | Final project brief. |
-| `SmogSense_Figma_Design_Board.html` | Website design board (desktop, mobile, design system). Open it in a browser to see the full design. Faraz will build the real website from this design. |
 | `smogsense_dataset_lahore/clean_daily_data.csv` | Daily averages for reliable days (510 rows). Use for history charts and backend data. This file goes to GitHub. |
 | `smogsense_dataset_lahore/README_dataset.md` | Full dataset documentation: sources, cleaning rules, columns, limits, refresh steps. |
 | `smogsense_dataset_lahore/training_data.csv` | Training table (391 rows). Local record only, listed in `.gitignore`. |
