@@ -29,6 +29,7 @@ logger = logging.getLogger(__name__)
 
 PM25_UNIT = "µg/m³"
 
+# Legacy feature patterns for backwards compatibility with tests
 _LAG_PATTERN = re.compile(r"^pm25_lag_(\d+)$")
 _ROLLING_MEAN_PATTERN = re.compile(r"^pm25_rolling_mean_(\d+)$")
 
@@ -108,11 +109,24 @@ def _generate_daily_forecast(model: Any, today: date) -> _DailyForecast:
     except dataset_service.DatasetUnavailableError:
         return _DailyForecast(None, None, None)
 
-    history = {
-        point.date: point.pm25_daily_avg
-        for point in points
-        if point.date < today
-    }
+    # Build history with all columns needed for features
+    history: dict[date, dict[str, float]] = {}
+    for point in points:
+        if point.date < today:
+            # Store all available data from the observation point
+            point_data: dict[str, float] = {
+                "pm25_daily_avg": point.pm25_daily_avg
+            }
+            # Add weather data if available (Arshi's model needs these)
+            if point.temperature_c is not None:
+                point_data["temperature_c"] = point.temperature_c
+            if point.humidity_percent is not None:
+                point_data["humidity_percent"] = point.humidity_percent
+            if point.wind_speed_kmh is not None:
+                point_data["wind_speed_kmh"] = point.wind_speed_kmh
+            
+            history[point.date] = point_data
+    
     if not history:
         return _DailyForecast(None, None, None)
 
@@ -141,16 +155,83 @@ def _generate_daily_forecast(model: Any, today: date) -> _DailyForecast:
 
 def _build_feature_frame(
     features: list[str],
-    history: dict[date, float],
+    history: dict[date, dict[str, float]],
     based_on_date: date,
 ) -> pd.DataFrame | None:
+    """Build feature frame from historical data.
+    
+    Supports two feature patterns:
+    1. Arshi's model features (pm25_daily_avg, pm25_yesterday_avg, temperature_c, etc.)
+    2. Legacy test features (pm25_lag_1, pm25_rolling_mean_3, month, day, etc.)
+    
+    Args:
+        features: Exact feature names required by the model
+        history: Dict mapping date to dict of all columns (pm25_daily_avg, temperature_c, etc.)
+        based_on_date: The base date (last complete historical day)
+    
+    Returns:
+        DataFrame with one row and columns matching features, or None if data unavailable
+    """
     forecast_date = based_on_date + timedelta(days=1)
     row: dict[str, float | int] = {}
 
     for feature in features:
         if not isinstance(feature, str):
+            logger.warning(f"Feature is not a string: {feature}")
             return None
 
+        # === Arshi's Model Features ===
+        
+        # PM2.5 features
+        if feature == "pm25_daily_avg":
+            if based_on_date not in history:
+                logger.warning(f"Missing base date {based_on_date} for pm25_daily_avg")
+                return None
+            row[feature] = history[based_on_date]["pm25_daily_avg"]
+            continue
+            
+        if feature == "pm25_yesterday_avg":
+            yesterday = based_on_date - timedelta(days=1)
+            if yesterday not in history:
+                logger.warning(f"Missing yesterday {yesterday} for pm25_yesterday_avg")
+                return None
+            row[feature] = history[yesterday]["pm25_daily_avg"]
+            continue
+            
+        if feature == "pm25_last_3_days_avg":
+            # Average of base date and previous 2 days
+            dates_needed = [based_on_date - timedelta(days=i) for i in range(3)]
+            if not all(d in history for d in dates_needed):
+                logger.warning(f"Missing dates for pm25_last_3_days_avg")
+                return None
+            values = [history[d]["pm25_daily_avg"] for d in dates_needed]
+            row[feature] = sum(values) / len(values)
+            continue
+            
+        if feature == "pm25_last_7_days_avg":
+            # Average of base date and previous 6 days
+            dates_needed = [based_on_date - timedelta(days=i) for i in range(7)]
+            if not all(d in history for d in dates_needed):
+                logger.warning(f"Missing dates for pm25_last_7_days_avg")
+                return None
+            values = [history[d]["pm25_daily_avg"] for d in dates_needed]
+            row[feature] = sum(values) / len(values)
+            continue
+            
+        # Weather features from base date
+        if feature in ("temperature_c", "humidity_percent", "wind_speed_kmh"):
+            if based_on_date not in history:
+                logger.warning(f"Missing base date {based_on_date} for {feature}")
+                return None
+            if feature not in history[based_on_date]:
+                logger.warning(f"Missing weather feature {feature} in historical data")
+                return None
+            row[feature] = history[based_on_date][feature]
+            continue
+
+        # === Legacy Test Features (for backwards compatibility) ===
+        
+        # Legacy lag pattern: pm25_lag_N
         lag_match = _LAG_PATTERN.fullmatch(feature)
         if lag_match is not None:
             lag_days = int(lag_match.group(1))
@@ -159,9 +240,10 @@ def _build_feature_frame(
             target_date = based_on_date - timedelta(days=lag_days - 1)
             if target_date not in history:
                 return None
-            row[feature] = history[target_date]
+            row[feature] = history[target_date]["pm25_daily_avg"]
             continue
 
+        # Legacy rolling mean pattern: pm25_rolling_mean_N
         rolling_match = _ROLLING_MEAN_PATTERN.fullmatch(feature)
         if rolling_match is not None:
             window_days = int(rolling_match.group(1))
@@ -173,20 +255,27 @@ def _build_feature_frame(
                 target_date = start_date + timedelta(days=offset)
                 if target_date not in history:
                     return None
-                values.append(history[target_date])
+                values.append(history[target_date]["pm25_daily_avg"])
             row[feature] = sum(values) / window_days
             continue
 
+        # Temporal features (forecast date-based, used by test features)
         if feature == "month":
             row[feature] = forecast_date.month
-        elif feature == "day":
+            continue
+        if feature == "day":
             row[feature] = forecast_date.day
-        elif feature == "day_of_week":
+            continue
+        if feature == "day_of_week":
             row[feature] = forecast_date.weekday()
-        elif feature == "day_of_year":
+            continue
+        if feature == "day_of_year":
             row[feature] = forecast_date.timetuple().tm_yday
-        else:
-            return None
+            continue
+
+        # Unsupported feature
+        logger.warning(f"Unsupported feature: {feature}")
+        return None
 
     return pd.DataFrame([row], columns=features)
 

@@ -48,6 +48,7 @@ def get_cities() -> CitiesResponse:
             "model": ErrorResponse,
         },
     },
+    response_model_exclude_none=True,
 )
 def get_observations(city: str) -> ObservationsResponse:
     if city != CITY_ID:

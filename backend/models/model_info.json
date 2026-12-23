@@ -1,0 +1,67 @@
+{
+  "contract_version": "model_info_v1",
+  "candidate_version": "model_v1",
+  "status": "active",
+  "selected_by_test_mae": "Linear Regression",
+  "model_description": "StandardScaler + LinearRegression",
+  "selected_model_mae": 20.226241896954956,
+  "selected_model_rmse": 28.599570635865273,
+  "baseline_mae": 24.018340046029916,
+  "baseline_rmse": 32.83046808088372,
+  "linear_regression_mae": 20.226241896954956,
+  "random_forest_mae": 22.484622869644465,
+  "trained_at_utc": "2026-12-19T20:10:42.749702+00:00",
+  "dataset_file": "smogsense_dataset_lahore/training_data.csv",
+  "dataset_rows": 391,
+  "train_rows": 312,
+  "test_rows": 79,
+  "train_period": [
+    "2025-06-12",
+    "2026-09-15"
+  ],
+  "test_period": [
+    "2026-09-16",
+    "2026-12-03"
+  ],
+  "test_target_period": [
+    "2026-09-17",
+    "2026-12-04"
+  ],
+  "feature_columns": [
+    "pm25_daily_avg",
+    "pm25_yesterday_avg",
+    "pm25_last_3_days_avg",
+    "pm25_last_7_days_avg",
+    "temperature_c",
+    "humidity_percent",
+    "wind_speed_kmh"
+  ],
+  "target_column": "target_next_day_pm25",
+  "input_format": "pandas DataFrame with exact column names in feature_columns order",
+  "station": {
+    "station_name": "Model Town Lahore",
+    "location_id": 4568423,
+    "source_name": "OpenAQ",
+    "city": "Lahore"
+  },
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.5.3",
+    "pandas": "2.2.3"
+  },
+  "sample_input": {
+    "pm25_daily_avg": 52.05833333333334,
+    "pm25_yesterday_avg": 43.65833333333333,
+    "pm25_last_3_days_avg": 45.00277777777776,
+    "pm25_last_7_days_avg": 48.26488095238096,
+    "temperature_c": 28.804166666666664,
+    "humidity_percent": 73.58333333333333,
+    "wind_speed_kmh": 4.4875
+  },
+  "sample_expected_prediction": 59.08284054823823,
+  "candidate_file": "models/candidates/model_v1.joblib",
+  "note": "Active model. Approved by Arshi. Backend must load models/active/model.joblib via MODEL_PATH.",
+  "activated_at_utc": "2026-12-19T21:28:54.834639+00:00",
+  "active_file": "models/active/model.joblib"
+}
