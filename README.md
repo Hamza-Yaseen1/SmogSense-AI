@@ -16,14 +16,6 @@
 - Random Forest was included as a nonlinear challenger; it performed worse on the future test window, so it was not selected.
 - Model settings were fixed before comparison. No tuning was done by looking at test results. Full proof: `models/training_report_model_v1.md`.
 
-## How to Use This Zip
-
-Extract this zip in VS Code. This single zip is the whole project folder.
-
-- Files for GitHub and the team are committed normally.
-- Local-only files (offline scripts, training data, raw archive) are in this zip for Arshi's local work, but they are listed in `.gitignore`, so they will **not** be pushed to GitHub.
-- Team members get everything they need from the GitHub repo. No separate team zip is needed.
-
 ## What Is in This Project
 
 | Path | Description |
@@ -51,7 +43,7 @@ Local-only files are never given to the team and never pushed to GitHub. Scripts
 
 ## Team Roles
 
-- **Arshi — Data Science:** dataset, model files, scripts, and approval for model activation.
+- **Arshi — Data Science & Overall Lead:** overall project lead, dataset, model files, scripts, and approval for model activation.
 - **Hamza — Backend (FastAPI):** loads the model, gets live data, builds features, serves the API, deploys.
 - **Faraz — Frontend:** shows API data only (cards and charts). No direct OpenAQ calls. No model file in the browser.
 
