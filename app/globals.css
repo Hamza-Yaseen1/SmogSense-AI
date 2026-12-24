@@ -1,26 +1,565 @@
 @import "tailwindcss";
 
+@theme {
+  --color-mint: #b5f5da;
+  --color-on-mint: #0b2024;
+  --color-amber-forecast: #e5a34b;
+  --color-amber-surface: #fff2dc;
+  --color-on-amber-surface: #75450d;
+  --color-teal-observed: #087f73;
+  --color-obs-muted: #94b8b4;
+  --color-outline-variant: #d6e3df;
+  --color-ink: #102b2e;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --glass-nav: rgba(11, 46, 94, 0.62);
+  --glass-card: rgba(11, 46, 94, 0.66);
+  --glass-soft: rgba(11, 46, 94, 0.64);
+  --pill-bg: rgba(10, 42, 86, 0.66);
+  --pill-hover: rgba(10, 42, 86, 0.8);
+  --orb-bg: radial-gradient(
+    circle,
+    rgba(255, 214, 92, 0.98) 0%,
+    rgba(255, 179, 54, 0.92) 55%,
+    rgba(255, 166, 36, 0) 100%
+  );
+  --orb-shadow: 0 0 40px rgba(255, 206, 84, 0.72),
+    0 0 80px rgba(255, 196, 68, 0.38);
+  --accent-text: #c8fae5;
+  --vignette: radial-gradient(
+    circle at 50% 34%,
+    rgba(12, 54, 108, 0.08) 0%,
+    rgba(10, 44, 92, 0.02) 55%,
+    rgba(8, 34, 72, 0.18) 100%
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  color: #ffffff;
+  background: #0e3b43;
+  overflow-x: hidden;
+  font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-headline {
+  font-family: var(--font-manrope), "Manrope", ui-sans-serif, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-inter), "Inter", ui-sans-serif, sans-serif;
+}
+
+html[dir="rtl"] body,
+[dir="rtl"] .font-body {
+  font-family: var(--font-urdu), "Noto Sans Arabic", var(--font-inter), sans-serif;
+}
+
+html[dir="rtl"] .font-headline,
+[dir="rtl"] .font-headline {
+  font-family: var(--font-urdu), "Noto Sans Arabic", var(--font-manrope), sans-serif;
+}
+
+/* ===== Typography scale (matches the Stitch design tokens) ===== */
+.text-display-lg {
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+}
+.text-display-md {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .text-display-lg {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -1px;
+  }
+  .text-display-md {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.5px;
+  }
+  .text-headline-md {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+/* ===== Atmospheric backdrop ===== */
+.atmos-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  will-change: opacity, transform;
+}
+
+.atmos-bg-enter {
+  animation: bgFade 0.75s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.atmos-bg-drift {
+  animation: bgFade 0.75s cubic-bezier(0.2, 0, 0, 1) both,
+    bgDrift 34s ease-in-out 0.75s infinite alternate;
+}
+
+.atmos-vignette {
+  position: absolute;
+  inset: 0;
+  background: var(--vignette);
+}
+
+@keyframes bgFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bgDrift {
+  0% {
+    transform: scale(1.015) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-0.5%, -0.4%, 0);
+  }
+}
+
+.rain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    104deg,
+    transparent,
+    transparent 24px,
+    rgba(210, 232, 250, 0.1) 24px,
+    rgba(210, 232, 250, 0.1) 25px
+  );
+  animation: rainDrift 1.4s linear infinite;
+}
+
+@keyframes rainDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -32px 96px;
+  }
+}
+
+.haze-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 65% 28%,
+    rgba(255, 206, 140, 0.16) 0%,
+    transparent 68%
+  );
+  animation: hazeDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hazeDrift {
+  0% {
+    transform: translateX(0);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(-14px);
+    opacity: 1;
+  }
+}
+
+/* ===== Frosted-glass surfaces (theme values come from CSS vars) ===== */
+.sky-glass-nav,
+.sky-glass-card,
+.sky-glass-soft {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  transition: background-color 450ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.sky-glass-nav {
+  background: var(--glass-nav);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 8px 32px rgba(10, 38, 76, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.sky-glass-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 12px 36px rgba(10, 38, 76, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.sky-glass-soft {
+  background: var(--glass-soft);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(10, 38, 76, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.sky-pill,
+.sky-pill-active {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 200ms ease, border-color 200ms ease,
+    color 200ms ease, transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms ease, opacity 200ms ease;
+}
+
+.sky-pill {
+  background: var(--pill-bg);
+}
+
+.sky-pill:hover {
+  background: var(--pill-hover);
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translateY(-1px);
+}
+
+.sky-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.sky-pill-active {
+  background: rgba(181, 245, 218, 0.96);
+  border-color: rgba(181, 245, 218, 0.96);
+  color: #0b2024;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgba(8, 36, 50, 0.18);
+}
+
+.sky-pill-active:hover {
+  background: rgba(181, 245, 218, 1);
+  border-color: rgba(181, 245, 218, 1);
+  transform: translateY(-1px);
+}
+
+.sky-accent-text {
+  color: var(--accent-text);
+}
+
+.sky-muted-text {
+  color: #eaf3ff;
+}
+
+.sky-divider {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.sun-orb-glow {
+  background: var(--orb-bg);
+  box-shadow: var(--orb-shadow);
+  animation: orbPulse 6s ease-in-out infinite;
+  transition: background 500ms ease, box-shadow 500ms ease;
+}
+
+@keyframes orbPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+select.sky-select {
+  appearance: none;
+  -webkit-appearance: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+select.sky-select option {
+  color: #102b2e;
+  background: #ffffff;
+}
+
+/* ===== Motion ===== */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-rise {
+  animation: riseIn 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.stagger > * {
+  animation: riseIn 0.55s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0.03s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.21s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.27s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.33s;
+}
+.stagger > *:nth-child(7) {
+  animation-delay: 0.39s;
+}
+.stagger > *:nth-child(8) {
+  animation-delay: 0.45s;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+.delay-2 {
+  animation-delay: 0.16s;
+}
+.delay-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine 1.15s cubic-bezier(0.2, 0, 0, 1) 0.2s forwards;
+}
+
+.chart-line-delayed {
+  animation: fadeIn 0.7s ease 0.45s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.chart-fade-in {
+  animation: fadeIn 0.5s ease 0.75s both;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bar-fill {
+  transform-origin: left center;
+  animation: barGrow 1s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+[dir="rtl"] .bar-fill {
+  transform-origin: right center;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modalIn 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-backdrop {
+  animation: backdropIn 0.2s ease both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.toast-pill {
+  animation: toastIn 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.drawer-panel {
+  animation: drawerIn 0.22s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.rtl-flip {
+  display: inline-flex;
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-tabbar {
+  box-shadow: 0 10px 30px rgba(6, 22, 40, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Focus visibility on dark glass */
+:where(a, button, select, [role="button"]):focus-visible {
+  outline: 2px solid #b5f5da;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+/* Custom slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
