@@ -13,7 +13,15 @@ export interface LatestReadingView {
   station: string;
   source: string;
   recordedAt: string;
+  recordedAtIso?: string | null;
   status: "fresh" | "delayed" | "unavailable";
+}
+
+export interface WeatherView {
+  temperatureC: number | null;
+  humidityPercent: number | null;
+  windSpeedKmh: number | null;
+  precipitationMm: number | null;
 }
 
 export interface ForecastView {
@@ -46,6 +54,11 @@ export interface ApiObservationPoint {
   timestamp: string;
   pm25: number | null;
   unit?: string;
+  temperature_c?: number | null;
+  humidity_percent?: number | null;
+  wind_speed_kmh?: number | null;
+  precipitation_mm?: number | null;
+  precipitation?: number | null;
 }
 
 export interface ApiObservationsResponse {
@@ -57,6 +70,11 @@ export interface ApiObservationsResponse {
     value: number | null;
     recorded_at: string | null;
     status?: "fresh" | "delayed" | "unavailable";
+    temperature_c?: number | null;
+    humidity_percent?: number | null;
+    wind_speed_kmh?: number | null;
+    precipitation_mm?: number | null;
+    precipitation?: number | null;
   };
   history: ApiObservationPoint[];
 }

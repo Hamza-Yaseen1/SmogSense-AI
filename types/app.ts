@@ -2,6 +2,7 @@ import type {
   ForecastView,
   LatestReadingView,
   ModelInfoView,
+  WeatherView,
 } from "./index";
 
 export type Lang = "en" | "ur";
@@ -22,6 +23,7 @@ export interface CityData {
   nameUr: string;
   station: string;
   reading: LatestReadingView;
+  weather: WeatherView;
   forecast: ForecastView;
   modelInfo: ModelInfoView;
   /** 7 observed points used by the home sparkline. */

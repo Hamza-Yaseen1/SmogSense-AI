@@ -53,12 +53,12 @@ function getActiveKey(pathname: string): NavLink["key"] | null {
 function linkLabel(
   key: NavLink["key"],
   lang: Lang,
-  isHomeEn: boolean
+  isHome: boolean
 ): string {
   const c = getCommon(lang);
   switch (key) {
     case "home":
-      return isHomeEn ? c.navHome : c.navAtmosphericHome;
+      return isHome ? c.navHome : c.navAtmosphericHome;
     case "trends":
       return c.navTrends;
     case "why":
@@ -82,7 +82,7 @@ function Brand() {
       aria-label="SmogSense AI home"
     >
       <span
-        className="w-10 h-10 rounded-xl bg-mint text-on-mint flex items-center justify-center shrink-0"
+        className="brand-mark w-10 h-10 rounded-xl bg-mint text-on-mint flex items-center justify-center shrink-0"
         aria-hidden="true"
       >
         <svg
@@ -163,13 +163,12 @@ function CitySelect({
 
 export function SiteNav() {
   const pathname = usePathname() || "/";
-  const { lang } = useApp();
+  const { lang, toggleLang } = useApp();
   const c = getCommon(lang);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const isHomeEn = pathname === "/" && lang === "en";
-  const isUrdu = pathname === "/urdu";
-  const links = isHomeEn ? HOME_LINKS : FEATURE_LINKS;
+  const isHome = pathname === "/";
+  const links = isHome ? HOME_LINKS : FEATURE_LINKS;
   const activeKey = getActiveKey(pathname);
 
   useEffect(() => {
@@ -185,8 +184,7 @@ export function SiteNav() {
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const langHref = isUrdu ? "/" : "/urdu";
-  const langLabel = isUrdu ? c.navEnglish : isHomeEn ? c.navUrdu : c.navUrduRtl;
+  const langLabel = c.navUrdu;
 
   return (
     <header className="px-4 sm:px-8 pt-5 relative z-30">
@@ -211,7 +209,7 @@ export function SiteNav() {
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{linkLabel(link.key, lang, isHomeEn)}</span>
+                <span>{linkLabel(link.key, lang, isHome)}</span>
               </Link>
             );
           })}
@@ -219,24 +217,26 @@ export function SiteNav() {
 
         {/* Desktop right-side controls */}
         <div className="hidden xl:flex items-center gap-2.5">
-          {isHomeEn ? (
+          {isHome ? (
             <>
               <CitySelect />
-              <Link
-                href={langHref}
+              <button
+                type="button"
+                onClick={toggleLang}
                 className="min-h-[40px] px-3.5 py-2 rounded-xl sky-pill font-label text-label-sm inline-flex items-center"
               >
                 {langLabel}
-              </Link>
+              </button>
             </>
           ) : (
             <>
-              <Link
-                href={langHref}
+              <button
+                type="button"
+                onClick={toggleLang}
                 className="min-h-[40px] px-3 py-2 rounded-xl sky-pill font-label text-label-sm inline-flex items-center gap-1.5"
               >
                 {langLabel}
-              </Link>
+              </button>
               <Link
                 href="/states"
                 className="min-h-[40px] px-3 py-2 rounded-xl sky-pill font-label text-label-sm inline-flex items-center gap-1.5"
@@ -250,15 +250,16 @@ export function SiteNav() {
 
         {/* Mobile controls */}
         <div className="flex xl:hidden items-center gap-2">
-          {isHomeEn ? (
+          {isHome ? (
             <>
               <CitySelect compact />
-              <Link
-                href={langHref}
+              <button
+                type="button"
+                onClick={toggleLang}
                 className="min-h-[40px] px-3 py-2 rounded-full sky-pill font-label text-label-sm inline-flex items-center"
               >
                 {langLabel}
-              </Link>
+              </button>
             </>
           ) : (
             <>
@@ -271,7 +272,15 @@ export function SiteNav() {
               </Link>
               <button
                 type="button"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-label={
+                  menuOpen
+                    ? lang === "ur"
+                      ? "مینو بند کریں"
+                      : "Close menu"
+                    : lang === "ur"
+                      ? "مینو کھولیں"
+                      : "Open menu"
+                }
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav-menu"
                 onClick={() => setMenuOpen((open) => !open)}
@@ -307,7 +316,7 @@ export function SiteNav() {
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
-                    <span>{linkLabel(link.key, lang, isHomeEn)}</span>
+                    <span>{linkLabel(link.key, lang, isHome)}</span>
                   </Link>
                 );
               })}

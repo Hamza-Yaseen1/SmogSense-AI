@@ -1,6 +1,15 @@
-import type { ApiCity, ApiForecastResponse, ApiObservationsResponse } from "../types";
+import type {
+  ApiCity,
+  ApiForecastResponse,
+  ApiObservationsResponse,
+  WeatherView,
+} from "../types";
 import type { CityData, HistoryPoint } from "../types/app";
-import { seededRandom } from "./format";
+import {
+  deriveFreshnessStatus,
+  formatDateTime,
+  seededRandom,
+} from "./format";
 
 export const DEMO_LABELS = [
   "Day -6",
@@ -21,28 +30,44 @@ interface DemoBase {
   forecast: number;
   home: number[];
   trend: (number | null)[];
+  weather: WeatherView;
 }
+
+/** Deterministic synthetic observation time (dataset's last complete day). */
+const DEMO_RECORDED_AT_ISO = "2026-12-04T18:00:00+05:00";
 
 const DEMO_BASES: DemoBase[] = [
   {
     id: "lahore",
     name: "Lahore",
     nameUr: "لاہور",
-    station: "Model Town, Lahore (Illustrative)",
+    station: "Model Town",
     observed: 138,
     forecast: 156,
     home: [106, 121, 91, 133, 145, 127, 138],
     trend: [118, 128, 105, null, 136, 131, 138],
+    weather: {
+      temperatureC: 15.3,
+      humidityPercent: 97.0,
+      windSpeedKmh: 6.6,
+      precipitationMm: 0.0,
+    },
   },
   {
     id: "islamabad",
     name: "Islamabad",
     nameUr: "اسلام آباد",
-    station: "Islamabad (Illustrative)",
+    station: "Islamabad",
     observed: 72,
     forecast: 84,
     home: [50, 57, 42, 68, 74, 61, 72],
     trend: [60, 65, 52, null, 74, 66, 72],
+    weather: {
+      temperatureC: 12.4,
+      humidityPercent: 88.0,
+      windSpeedKmh: 4.2,
+      precipitationMm: 0.0,
+    },
   },
 ];
 
@@ -65,10 +90,14 @@ function buildDemoCity(base: DemoBase): CityData {
       value: base.observed,
       unit: "µg/m³",
       station: base.station,
-      source: "Not available in prototype",
-      recordedAt: "Not available in prototype",
-      status: "fresh",
+      source: "OpenAQ",
+      recordedAt: formatRecordedAt(DEMO_RECORDED_AT_ISO),
+      recordedAtIso: DEMO_RECORDED_AT_ISO,
+      // The synthetic sample snapshot is older than 24h, so it is clearly
+      // marked unavailable under the freshness rule.
+      status: "unavailable",
     },
+    weather: base.weather,
     forecast: {
       targetDate: "Placeholder (next-day)",
       predictedMean: base.forecast,
@@ -82,7 +111,7 @@ function buildDemoCity(base: DemoBase): CityData {
       modelName: null,
       mae: null,
       unit: "µg/m³",
-      sourceLabel: "Not available in prototype",
+      sourceLabel: "OpenAQ",
     },
     homeHistory,
     trendHistory,
@@ -105,9 +134,42 @@ export function createDemoCityById(id: string): CityData {
 
 function formatRecordedAt(iso: string | null | undefined): string {
   if (!iso) return "Not available in prototype";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString("en-PK", { timeZone: "Asia/Karachi" });
+  const formatted = formatDateTime(iso, "en", "Asia/Karachi");
+  return formatted?.text ?? iso;
+}
+
+function normalizeStationName(station: string | null | undefined): string {
+  const value = (station ?? "").trim();
+  if (!value) return "Not available";
+  if (/model\s*town/i.test(value)) return "Model Town";
+  return value.replace(/\s*\(illustrative\)\s*$/i, "");
+}
+
+function finiteNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function extractWeather(obs: ApiObservationsResponse): WeatherView {
+  const latest = obs.latest;
+  const lastPoint =
+    obs.history && obs.history.length > 0
+      ? obs.history[obs.history.length - 1]
+      : undefined;
+  const pick = (
+    key:
+      | "temperature_c"
+      | "humidity_percent"
+      | "wind_speed_kmh"
+      | "precipitation_mm"
+      | "precipitation"
+  ) => finiteNumber(latest?.[key]) ?? finiteNumber(lastPoint?.[key]);
+
+  return {
+    temperatureC: pick("temperature_c"),
+    humidityPercent: pick("humidity_percent"),
+    windSpeedKmh: pick("wind_speed_kmh"),
+    precipitationMm: pick("precipitation_mm") ?? pick("precipitation"),
+  };
 }
 
 function historyFromRaw(
@@ -139,6 +201,8 @@ export function buildCityFromApi(
   const history = historyFromRaw(raw);
   const latestValue = obs.latest?.value ?? null;
   const latestStatus = obs.latest?.status;
+  const recordedAtIso = obs.latest?.recorded_at ?? null;
+  const station = normalizeStationName(obs.station || apiCity.station);
 
   const nameUr =
     apiCity.id.toLowerCase().includes("lahore")
@@ -151,18 +215,21 @@ export function buildCityFromApi(
     id: apiCity.id,
     name: apiCity.name,
     nameUr,
-    station: obs.station || apiCity.station,
+    station,
     reading: {
       value: latestValue,
       unit: "µg/m³",
-      station: obs.station || apiCity.station,
-      source: obs.source || "Backend API",
-      recordedAt: formatRecordedAt(obs.latest?.recorded_at),
-      status:
-        latestValue === null || latestValue === undefined
-          ? "unavailable"
-          : latestStatus ?? "fresh",
+      station,
+      source: obs.source || "OpenAQ",
+      recordedAt: formatRecordedAt(recordedAtIso),
+      recordedAtIso,
+      status: deriveFreshnessStatus(
+        latestValue,
+        recordedAtIso,
+        latestStatus === "unavailable"
+      ),
     },
+    weather: extractWeather(obs),
     forecast: {
       targetDate: fc.target_date || "Unavailable",
       predictedMean: fc.predicted_mean ?? null,
@@ -176,7 +243,7 @@ export function buildCityFromApi(
       modelName: fc.model_name ?? null,
       mae: fc.mae ?? null,
       unit: "µg/m³",
-      sourceLabel: fc.source || obs.source || "Backend API",
+      sourceLabel: fc.source || obs.source || "OpenAQ",
     },
     homeHistory: history,
     trendHistory: history,
@@ -196,21 +263,26 @@ export function applyObservationToCity(
   const history = historyFromRaw(raw);
   const latestValue = obs.latest?.value ?? null;
   const latestStatus = obs.latest?.status;
+  const recordedAtIso = obs.latest?.recorded_at ?? null;
+  const station = normalizeStationName(obs.station || city.station);
 
   return {
     ...city,
-    station: obs.station || city.station,
+    station,
     reading: {
       value: latestValue,
       unit: "µg/m³",
-      station: obs.station || city.station,
+      station,
       source: obs.source || city.reading.source,
-      recordedAt: formatRecordedAt(obs.latest?.recorded_at),
-      status:
-        latestValue === null || latestValue === undefined
-          ? "unavailable"
-          : latestStatus ?? "fresh",
+      recordedAt: formatRecordedAt(recordedAtIso),
+      recordedAtIso,
+      status: deriveFreshnessStatus(
+        latestValue,
+        recordedAtIso,
+        latestStatus === "unavailable"
+      ),
     },
+    weather: extractWeather(obs),
     homeHistory: history,
     trendHistory: history,
     rawHistory: raw,

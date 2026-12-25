@@ -8,6 +8,14 @@ export interface AlertCanvasOptions {
   maeText: string;
   guidance: string;
   format: "square" | "portrait";
+  lang?: "en" | "ur";
+  syntheticBadge?: string;
+  predictedLabel?: string;
+  observedLabel?: string;
+  dataSourceLabel?: string;
+  maeLabel?: string;
+  guidanceLabel?: string;
+  disclaimer?: string;
 }
 
 function roundRect(
@@ -58,9 +66,10 @@ function drawPill(
   y: number,
   height: number,
   bg: string,
-  color: string
+  color: string,
+  font = "600 22px Inter, 'Segoe UI', sans-serif"
 ) {
-  ctx.font = "600 22px Inter, 'Segoe UI', sans-serif";
+  ctx.font = font;
   const textWidth = ctx.measureText(text).width;
   const width = textWidth + 52;
   const x = rightX - width;
@@ -86,9 +95,21 @@ export function exportAlertCardPng(options: AlertCanvasOptions) {
     maeText,
     guidance,
     format,
+    lang = "en",
+    syntheticBadge = "Synthetic Sample",
+    predictedLabel = "Predicted next-day daily mean PM2.5",
+    observedLabel = "Observed timestamp",
+    dataSourceLabel = "Data source",
+    maeLabel = "Validation MAE",
+    guidanceLabel = "Guidance",
+    disclaimer = "Forecasts and general health-awareness information only. Not a medical service.",
   } = options;
 
   const isPortrait = format === "portrait";
+  const isUrdu = lang === "ur";
+  const fontStack = isUrdu
+    ? `${getComputedStyle(document.body).fontFamily || "'Noto Naskh Arabic'"}, 'Segoe UI', sans-serif`
+    : "Inter, 'Segoe UI', sans-serif";
   const W = 1080;
   const H = isPortrait ? 1920 : 1080;
   const canvas = document.createElement("canvas");
@@ -190,21 +211,22 @@ export function exportAlertCardPng(options: AlertCanvasOptions) {
 
   drawPill(
     ctx,
-    "Synthetic Sample",
+    syntheticBadge,
     right,
     cy + 8,
-    48,
+    isUrdu ? 54 : 48,
     "#FFF2DC",
-    "#75450D"
+    "#75450D",
+    `600 22px ${fontStack}`
   );
 
   cy += 98;
 
   // City · date
   ctx.fillStyle = "#C8FAE5";
-  ctx.font = "600 27px Inter, 'Segoe UI', sans-serif";
-  ctx.fillText(`${city} · ${dateLabel}`, left, cy + 28);
-  cy += 54;
+  ctx.font = `600 27px ${fontStack}`;
+  ctx.fillText(`${city} · ${dateLabel}`, left, cy + (isUrdu ? 34 : 28));
+  cy += isUrdu ? 66 : 54;
 
   // Big forecast
   ctx.fillStyle = "#FFFFFF";
@@ -218,9 +240,9 @@ export function exportAlertCardPng(options: AlertCanvasOptions) {
 
   // Subtitle
   ctx.fillStyle = "#EAF3FF";
-  ctx.font = "400 24px Inter, 'Segoe UI', sans-serif";
-  ctx.fillText("Predicted next-day daily mean PM2.5", left, cy + 26);
-  cy += 70;
+  ctx.font = `400 24px ${fontStack}`;
+  ctx.fillText(predictedLabel, left, cy + (isUrdu ? 38 : 26));
+  cy += isUrdu ? 88 : 70;
 
   // Divider
   ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
@@ -236,25 +258,39 @@ export function exportAlertCardPng(options: AlertCanvasOptions) {
   const colWidth = (contentWidth - colGap) / 2;
   const rows: [string, string][][] = [
     [
-      ["Observed timestamp", observedTimestamp],
-      ["Data source", dataSource],
+      [observedLabel, observedTimestamp],
+      [dataSourceLabel, dataSource],
     ],
     [
-      ["Validation MAE", maeText],
-      ["Guidance", guidance],
+      [maeLabel, maeText],
+      [guidanceLabel, guidance],
     ],
   ];
-  const rowHeight = isPortrait ? 150 : 118;
+  const rowHeight = isUrdu
+    ? isPortrait
+      ? 190
+      : 158
+    : isPortrait
+      ? 150
+      : 118;
   rows.forEach((row, rowIndex) => {
     row.forEach(([label, value], colIndex) => {
       const x = left + colIndex * (colWidth + colGap);
       const y = cy + rowIndex * rowHeight;
       ctx.fillStyle = "rgba(234, 243, 255, 0.82)";
-      ctx.font = "400 21px Inter, 'Segoe UI', sans-serif";
+      ctx.font = `400 21px ${fontStack}`;
       ctx.fillText(label, x, y);
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "600 24px Inter, 'Segoe UI', sans-serif";
-      wrapText(ctx, value, x, y + 34, colWidth, 30, 2);
+      ctx.font = `600 24px ${fontStack}`;
+      wrapText(
+        ctx,
+        value,
+        x,
+        y + (isUrdu ? 44 : 34),
+        colWidth,
+        isUrdu ? 42 : 30,
+        2
+      );
     });
   });
 
@@ -263,24 +299,20 @@ export function exportAlertCardPng(options: AlertCanvasOptions) {
   ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(left, footerY - 78);
-  ctx.lineTo(right, footerY - 78);
+  ctx.moveTo(left, footerY - (isUrdu ? 98 : 78));
+  ctx.lineTo(right, footerY - (isUrdu ? 98 : 78));
   ctx.stroke();
 
   ctx.fillStyle = "#C8FAE5";
   ctx.font = "600 21px Inter, 'Segoe UI', sans-serif";
-  ctx.fillText(
-    "Illustrative prototype · Synthetic sample data",
-    left,
-    footerY - 32
-  );
+  ctx.fillText("SmogSense AI", left, footerY - (isUrdu ? 66 : 32));
   ctx.fillStyle = "rgba(234, 243, 255, 0.82)";
-  ctx.font = "400 20px Inter, 'Segoe UI', sans-serif";
-  ctx.fillText(
-    "Forecasts and general health-awareness information only. Not a medical service.",
-    left,
-    footerY
-  );
+  ctx.font = isUrdu ? `400 19px ${fontStack}` : `400 20px ${fontStack}`;
+  if (isUrdu) {
+    wrapText(ctx, disclaimer, left, footerY - 20, contentWidth, 30, 2);
+  } else {
+    ctx.fillText(disclaimer, left, footerY);
+  }
 
   const link = document.createElement("a");
   link.download = `smogsense-alert-${city.toLowerCase().replace(/\s+/g, "-")}-${format}.png`;

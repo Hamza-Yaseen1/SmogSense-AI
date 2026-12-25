@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, Noto_Sans_Arabic } from "next/font/google";
+import { Inter, Manrope, Noto_Naskh_Arabic } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "../components/providers/AppProvider";
 import { AppShell } from "../components/layout/AppShell";
@@ -16,8 +16,8 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const notoUrdu = Noto_Sans_Arabic({
-  subsets: ["arabic"],
+const notoUrdu = Noto_Naskh_Arabic({
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-urdu",
   display: "swap",

@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -29,11 +28,14 @@ const AUTO_REFRESH_MS = 10 * 60 * 1000;
 const STORAGE_KEYS = {
   city: "smogsense_city",
   atmosphere: "smogsense_atmosphere",
+  lang: "smogsense_lang",
 };
 
 interface AppContextValue {
   hydrated: boolean;
   lang: Lang;
+  setLang: (lang: Lang) => void;
+  toggleLang: () => void;
   cityId: string;
   setCityId: (id: string) => void;
   cities: CityData[];
@@ -76,8 +78,7 @@ function writeStorage(key: string, value: string) {
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
-  const pathname = usePathname() || "/";
-  const lang: Lang = pathname === "/urdu" ? "ur" : "en";
+  const [lang, setLangState] = useState<Lang>("en");
   const [cityId, setCityIdState] = useState<string>("lahore");
   const [atmosphere, setAtmosphereState] = useState<AtmosphereState>("sunny");
   const [cities, setCities] = useState<CityData[]>(() => createDemoCities());
@@ -115,6 +116,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // Restore persisted preferences after mount so SSR markup stays deterministic.
   useEffect(() => {
+    const storedLang = readStorage(STORAGE_KEYS.lang);
+    if (window.location.pathname === "/urdu") {
+      setLangState("ur");
+      writeStorage(STORAGE_KEYS.lang, "ur");
+    } else if (storedLang === "en" || storedLang === "ur") {
+      setLangState(storedLang);
+    }
+
     const storedCity = readStorage(STORAGE_KEYS.city);
     if (storedCity) setCityIdState(storedCity);
 
@@ -127,7 +136,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    document.title =
+      lang === "ur"
+        ? "SmogSense AI — ماحولیاتی ذہانت"
+        : "SmogSense AI — Atmospheric Climate Intelligence";
   }, [lang]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    writeStorage(STORAGE_KEYS.lang, lang);
+  }, [hydrated, lang]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -242,8 +260,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
                   ...city,
                   reading: {
                     ...city.reading,
-                    status:
-                      city.reading.value !== null ? "delayed" : "unavailable",
+                    status: "unavailable",
                   },
                 }
               : city
@@ -278,6 +295,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [isDemo, isLoading, refreshLatest]);
 
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next);
+  }, []);
+  const toggleLang = useCallback(() => {
+    setLangState((prev) => (prev === "ur" ? "en" : "ur"));
+  }, []);
   const setCityId = useCallback((id: string) => {
     setCityIdState(id);
   }, []);
@@ -298,6 +321,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     () => ({
       hydrated,
       lang,
+      setLang,
+      toggleLang,
       cityId,
       setCityId,
       cities,
@@ -316,6 +341,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [
       hydrated,
       lang,
+      setLang,
+      toggleLang,
       cityId,
       setCityId,
       cities,

@@ -2,9 +2,6 @@ import type { Lang } from "../types/app";
 
 export const COMMON_COPY = {
   en: {
-    banner: "Illustrative prototype · Synthetic sample data",
-    bannerSubHome: "Forge Hack 2026 · Weather-responsive atmospheric concept",
-    bannerSubFeature: "Forge Hack 2026 · Atmospheric Climate Intelligence",
     brandSub: "Climate Intelligence",
     navHome: "Classic Overview",
     navAtmosphericHome: "Atmospheric Home",
@@ -31,9 +28,6 @@ export const COMMON_COPY = {
     previewing: "Previewing state:",
   },
   ur: {
-    banner: "مثالی پروٹوٹائپ · مصنوعی نمونہ ڈیٹا",
-    bannerSubHome: "فورج ہیک 2026 · موسم کے مطابق ماحولیاتی ڈیزائن",
-    bannerSubFeature: "فورج ہیک 2026 · ماحولیاتی ذہانت",
     brandSub: "ماحولیاتی ذہانت",
     navHome: "کلاسک جائزہ",
     navAtmosphericHome: "موسمی جائزہ",
@@ -63,4 +57,22 @@ export const COMMON_COPY = {
 
 export function getCommon(lang: Lang) {
   return COMMON_COPY[lang];
+}
+
+const DATA_TEXT_UR: Record<string, string> = {
+  "Not available in prototype": "پروٹوٹائپ میں دستیاب نہیں",
+  "Not available": "دستیاب نہیں",
+  "Placeholder (next-day)": "عارضی (اگلا دن)",
+  Unavailable: "دستیاب نہیں",
+  "Backend API": "بیک اینڈ API",
+  "Model Town": "ماڈل ٹاؤن",
+  "Model Town Lahore": "ماڈل ٹاؤن",
+  "Model Town, Lahore (Illustrative)": "ماڈل ٹاؤن، لاہور (مثالی)",
+  "Islamabad (Illustrative)": "اسلام آباد (مثالی)",
+};
+
+/** Translate known demo/API placeholder strings while keeping real data intact. */
+export function localizeDataText(lang: Lang, value: string): string {
+  if (lang === "en" || !value) return value;
+  return DATA_TEXT_UR[value] ?? value;
 }

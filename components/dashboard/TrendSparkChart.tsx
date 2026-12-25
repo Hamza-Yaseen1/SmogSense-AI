@@ -1,12 +1,36 @@
 "use client";
 
-import type { HistoryPoint } from "../../types/app";
+import type { HistoryPoint, Lang } from "../../types/app";
 import { formatPm } from "../../lib/format";
 
 interface TrendSparkChartProps {
   history: HistoryPoint[];
   forecastValue: number | null;
+  lang: Lang;
 }
+
+const LABELS = {
+  en: {
+    aria: "Seven-day synthetic PM2.5 trend chart",
+    latestObserved: "Latest observed",
+    tomorrowForecast: "Tomorrow forecast",
+    notAvailable: "Not available",
+    latest: "Latest",
+    tomorrow: "Tomorrow",
+    tmrw: "Tmrw",
+    day: (n: number) => `Day -${n}`,
+  },
+  ur: {
+    aria: "سات دن کا مصنوعی PM2.5 رجحان چارٹ",
+    latestObserved: "تازہ ترین مشاہدہ",
+    tomorrowForecast: "کل کی پیش گوئی",
+    notAvailable: "دستیاب نہیں",
+    latest: "تازہ ترین",
+    tomorrow: "کل",
+    tmrw: "کل",
+    day: (n: number) => `دن -${n}`,
+  },
+} as const;
 
 const Y_TOP = 20;
 const Y_BOTTOM = 152;
@@ -50,7 +74,9 @@ function buildPath(segment: PlotPoint[]): string {
 export function TrendSparkChart({
   history,
   forecastValue,
+  lang,
 }: TrendSparkChartProps) {
+  const t = LABELS[lang];
   const points = history.slice(-7);
   const n = points.length;
 
@@ -75,7 +101,7 @@ export function TrendSparkChart({
   const forecastLabel =
     forecastPoint !== null
       ? `${formatPm(forecastPoint.value)} µg/m³`
-      : "Not available";
+      : t.notAvailable;
 
   // Compact mobile geometry.
   const mTop = 20;
@@ -111,7 +137,8 @@ export function TrendSparkChart({
         viewBox="0 0 880 185"
         className="hidden sm:block w-full h-[176px]"
         role="img"
-        aria-label="Seven-day synthetic PM2.5 trend chart"
+        style={{ direction: "ltr" }}
+        aria-label={t.aria}
       >
         <g
           stroke="rgba(255,255,255,0.20)"
@@ -192,7 +219,7 @@ export function TrendSparkChart({
             strokeWidth="1.5"
             className="chart-fade-in"
           >
-            <title>{`Latest observed: ${formatPm(latest.value)} µg/m³`}</title>
+            <title>{`${t.latestObserved}: ${formatPm(latest.value)} µg/m³`}</title>
           </circle>
         )}
 
@@ -207,7 +234,7 @@ export function TrendSparkChart({
               strokeWidth="1.5"
               className="chart-fade-in"
             >
-              <title>{`Tomorrow forecast: ${forecastLabel}`}</title>
+              <title>{`${t.tomorrowForecast}: ${forecastLabel}`}</title>
             </circle>
             <text
               x={forecastPoint.x}
@@ -226,12 +253,12 @@ export function TrendSparkChart({
           className="font-body text-[11px] tabular-nums"
           textAnchor="middle"
         >
-          <text x="70" y="174">Day -6</text>
-          <text x="290" y="174">Day -4</text>
-          <text x="510" y="174">Day -2</text>
-          <text x="730" y="174">Latest</text>
+          <text x="70" y="174">{t.day(6)}</text>
+          <text x="290" y="174">{t.day(4)}</text>
+          <text x="510" y="174">{t.day(2)}</text>
+          <text x="730" y="174">{t.latest}</text>
           <text x="830" y="174" fill="#FFE4B8" className="font-semibold">
-            Tomorrow
+            {t.tomorrow}
           </text>
         </g>
       </svg>
@@ -241,7 +268,8 @@ export function TrendSparkChart({
         viewBox="0 0 360 185"
         className="sm:hidden w-full h-[186px]"
         role="img"
-        aria-label="Seven-day synthetic PM2.5 trend chart"
+        style={{ direction: "ltr" }}
+        aria-label={t.aria}
       >
         <g
           stroke="rgba(255,255,255,0.18)"
@@ -348,11 +376,11 @@ export function TrendSparkChart({
           className="font-body text-[9.5px]"
           textAnchor="middle"
         >
-          <text x="46" y="163">Day -6</text>
-          <text x={mMidX.toFixed(1)} y="163">Day -3</text>
-          <text x="286" y="163">Latest</text>
+          <text x="46" y="163">{t.day(6)}</text>
+          <text x={mMidX.toFixed(1)} y="163">{t.day(3)}</text>
+          <text x="286" y="163">{t.latest}</text>
           <text x="330" y="163" fill="#FFE4B8" className="font-semibold">
-            Tmrw
+            {t.tmrw}
           </text>
         </g>
       </svg>

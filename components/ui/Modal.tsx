@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useApp } from "../providers/AppProvider";
 
 interface ModalProps {
   open: boolean;
@@ -19,6 +20,7 @@ export function Modal({
   children,
   maxWidthClass = "max-w-lg",
 }: ModalProps) {
+  const { lang } = useApp();
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -53,7 +55,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label={lang === "ur" ? "ڈائیلاگ بند کریں" : "Close dialog"}
             className="sky-pill inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
           >
             <X className="h-4 w-4" aria-hidden="true" />

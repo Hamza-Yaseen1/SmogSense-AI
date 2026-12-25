@@ -1,6 +1,6 @@
 "use client";
 
-import type { CityData, HistoryPoint } from "../../types/app";
+import type { CityData, HistoryPoint, Lang } from "../../types/app";
 import { buildExtendedHistory } from "../../lib/demo-data";
 import { formatPm } from "../../lib/format";
 
@@ -8,7 +8,37 @@ interface CompareTrendsChartProps {
   days: number;
   lahore: CityData;
   islamabad: CityData;
+  lang: Lang;
 }
+
+const LABELS = {
+  en: {
+    gap: "Gap",
+    missing: "Missing",
+    latest: "Latest",
+    tomorrow: "Tomorrow",
+    tmrw: "Tmrw",
+    notAvailable: "Not available",
+    day: (n: number) => `Day -${n}`,
+    shortDay: (n: number) => `D-${n}`,
+    chartAria: (days: number) =>
+      `Lahore and Islamabad ${days}-day synthetic PM2.5 comparison chart`,
+    chartAria7: "Lahore and Islamabad PM2.5 comparison chart",
+  },
+  ur: {
+    gap: "وقفہ",
+    missing: "غائب",
+    latest: "تازہ ترین",
+    tomorrow: "کل",
+    tmrw: "کل",
+    notAvailable: "دستیاب نہیں",
+    day: (n: number) => `دن -${n}`,
+    shortDay: (n: number) => `دن-${n}`,
+    chartAria: (days: number) =>
+      `لاہور اور اسلام آباد ${days} دن کا مصنوعی PM2.5 موازنہ چارٹ`,
+    chartAria7: "لاہور اور اسلام آباد PM2.5 موازنہ چارٹ",
+  },
+} as const;
 
 const Y_TOP = 20;
 const Y_BOTTOM = 180;
@@ -54,9 +84,11 @@ export function CompareTrendsChart({
   days,
   lahore,
   islamabad,
+  lang,
 }: CompareTrendsChartProps) {
+  const t = LABELS[lang];
   if (days === 7) {
-    return <SevenDayChart lahore={lahore} islamabad={islamabad} />;
+    return <SevenDayChart lahore={lahore} islamabad={islamabad} lang={lang} />;
   }
 
   const lahoreHistory = buildExtendedHistory(
@@ -103,7 +135,8 @@ export function CompareTrendsChart({
       viewBox="0 0 880 230"
       className="hidden sm:block w-full h-[220px]"
       role="img"
-      aria-label={`Lahore and Islamabad ${days}-day synthetic PM2.5 comparison chart`}
+      style={{ direction: "ltr" }}
+      aria-label={t.chartAria(days)}
     >
       <rect
         x={gapX}
@@ -121,7 +154,7 @@ export function CompareTrendsChart({
         fill="#EAF3FF"
         className="font-label text-[11px]"
       >
-        Gap
+        {t.gap}
       </text>
 
       <g stroke="rgba(255,255,255,0.18)" strokeWidth="1" strokeDasharray="2 3">
@@ -228,7 +261,7 @@ export function CompareTrendsChart({
       >
         {lahore.forecast.predictedMean !== null
           ? `${formatPm(lahore.forecast.predictedMean)} µg/m³`
-          : "Not available"}
+          : t.notAvailable}
       </text>
 
       <circle
@@ -249,7 +282,7 @@ export function CompareTrendsChart({
       >
         {islamabad.forecast.predictedMean !== null
           ? `${formatPm(islamabad.forecast.predictedMean)} µg/m³`
-          : "Not available"}
+          : t.notAvailable}
       </text>
 
       <g
@@ -257,11 +290,11 @@ export function CompareTrendsChart({
         className="font-body text-[11px]"
         textAnchor="middle"
       >
-        <text x={startX} y="204">Day -{days - 1}</text>
-        <text x={midX.toFixed(1)} y="204">Day -{days - 1 - midIndex}</text>
-        <text x={gapCenter.toFixed(1)} y="204">Missing</text>
-        <text x={endX} y="204">Latest</text>
-        <text x="830" y="204" fill="#FFE4B8">Tomorrow</text>
+        <text x={startX} y="204">{t.day(days - 1)}</text>
+        <text x={midX.toFixed(1)} y="204">{t.day(days - 1 - midIndex)}</text>
+        <text x={gapCenter.toFixed(1)} y="204">{t.missing}</text>
+        <text x={endX} y="204">{t.latest}</text>
+        <text x="830" y="204" fill="#FFE4B8">{t.tomorrow}</text>
       </g>
     </svg>
     <MobileCompareChart
@@ -270,6 +303,7 @@ export function CompareTrendsChart({
       islamabad={islamabad}
       lahoreHistory={lahoreHistory}
       islamabadHistory={islamabadHistory}
+      lang={lang}
     />
     </>
   );
@@ -278,10 +312,13 @@ export function CompareTrendsChart({
 function SevenDayChart({
   lahore,
   islamabad,
+  lang,
 }: {
   lahore: CityData;
   islamabad: CityData;
+  lang: Lang;
 }) {
+  const t = LABELS[lang];
   const lahoreFcstY = forecastY(lahore.forecast.predictedMean);
   const islamabadFcstY = forecastY(islamabad.forecast.predictedMean);
 
@@ -291,7 +328,8 @@ function SevenDayChart({
       viewBox="0 0 880 230"
       className="hidden sm:block w-full h-[220px]"
       role="img"
-      aria-label="Lahore and Islamabad PM2.5 comparison chart"
+      style={{ direction: "ltr" }}
+      aria-label={t.chartAria7}
     >
       <rect
         x="440"
@@ -309,7 +347,7 @@ function SevenDayChart({
         fill="#EAF3FF"
         className="font-label text-[11px]"
       >
-        Gap
+        {t.gap}
       </text>
       <g stroke="rgba(255,255,255,0.18)" strokeWidth="1" strokeDasharray="2 3">
         <line x1="48" y1="20" x2="850" y2="20" />
@@ -404,7 +442,7 @@ function SevenDayChart({
       >
         {lahore.forecast.predictedMean !== null
           ? `${formatPm(lahore.forecast.predictedMean)} µg/m³`
-          : "Not available"}
+          : t.notAvailable}
       </text>
 
       <circle
@@ -425,15 +463,15 @@ function SevenDayChart({
       >
         {islamabad.forecast.predictedMean !== null
           ? `${formatPm(islamabad.forecast.predictedMean)} µg/m³`
-          : "Not available"}
+          : t.notAvailable}
       </text>
 
       <g fill="#EAF3FF" className="font-body text-[11px]" textAnchor="middle">
-        <text x="70" y="204">Day -6</text>
-        <text x="310" y="204">Day -4</text>
-        <text x="475" y="204">Missing</text>
-        <text x="740" y="204">Latest</text>
-        <text x="830" y="204" fill="#FFE4B8">Tomorrow</text>
+        <text x="70" y="204">{t.day(6)}</text>
+        <text x="310" y="204">{t.day(4)}</text>
+        <text x="475" y="204">{t.missing}</text>
+        <text x="740" y="204">{t.latest}</text>
+        <text x="830" y="204" fill="#FFE4B8">{t.tomorrow}</text>
       </g>
     </svg>
     <MobileCompareChart
@@ -442,6 +480,7 @@ function SevenDayChart({
       islamabad={islamabad}
       lahoreHistory={lahore.trendHistory}
       islamabadHistory={islamabad.trendHistory}
+      lang={lang}
     />
     </>
   );
@@ -453,13 +492,16 @@ function MobileCompareChart({
   islamabad,
   lahoreHistory,
   islamabadHistory,
+  lang,
 }: {
   days: number;
   lahore: CityData;
   islamabad: CityData;
   lahoreHistory: HistoryPoint[];
   islamabadHistory: HistoryPoint[];
+  lang: Lang;
 }) {
+  const t = LABELS[lang];
   const xStart = 28;
   const xEnd = 282;
   const step = (xEnd - xStart) / Math.max(1, days - 1);
@@ -486,7 +528,8 @@ function MobileCompareChart({
       viewBox="0 0 360 172"
       className="sm:hidden w-full h-[172px]"
       role="img"
-      aria-label={`Lahore and Islamabad ${days}-day synthetic PM2.5 comparison chart`}
+      style={{ direction: "ltr" }}
+      aria-label={t.chartAria(days)}
     >
       <rect
         x={gapCenter - gapWidth / 2}
@@ -504,7 +547,7 @@ function MobileCompareChart({
         fill="#EAF3FF"
         className="font-body text-[9px]"
       >
-        Gap
+        {t.gap}
       </text>
 
       {isbSegments.map((segment, index) =>
@@ -617,11 +660,11 @@ function MobileCompareChart({
 
       <g fill="#EAF3FF" className="font-body text-[9px]" textAnchor="middle">
         <text x={xStart} y="150" textAnchor="start">
-          D-{days - 1}
+          {t.shortDay(days - 1)}
         </text>
-        <text x={gapCenter} y="150">Gap</text>
-        <text x={xEnd} y="150">Latest</text>
-        <text x={forecastX} y="150" fill="#FFE4B8">Tmrw</text>
+        <text x={gapCenter} y="150">{t.gap}</text>
+        <text x={xEnd} y="150">{t.latest}</text>
+        <text x={forecastX} y="150" fill="#FFE4B8">{t.tmrw}</text>
       </g>
     </svg>
   );

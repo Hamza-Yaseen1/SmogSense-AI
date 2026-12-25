@@ -16,14 +16,14 @@ export function MobileTabBar() {
   const pathname = usePathname() || "/";
   const { lang } = useApp();
   const c = getCommon(lang);
-  const isHome = pathname === "/" && lang === "en";
+  const isHome = pathname === "/";
 
   const links = [
     {
       href: "/",
       label: lang === "ur" ? "جائزہ" : isHome ? "Overview" : c.navHome,
       Icon: LayoutDashboard,
-      active: pathname === "/" || pathname === "/urdu",
+      active: pathname === "/",
     },
     {
       href: "/trends",
