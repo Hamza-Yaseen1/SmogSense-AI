@@ -1,31 +1,31 @@
 {
   "contract_version": "model_info_v1",
-  "candidate_version": "model_v1",
+  "candidate_version": "model_v3",
   "status": "active",
   "selected_by_test_mae": "Linear Regression",
   "model_description": "StandardScaler + LinearRegression",
-  "selected_model_mae": 20.226241896954956,
-  "selected_model_rmse": 28.599570635865273,
-  "baseline_mae": 24.018340046029916,
-  "baseline_rmse": 32.83046808088372,
-  "linear_regression_mae": 20.226241896954956,
-  "random_forest_mae": 22.484622869644465,
-  "trained_at_utc": "2026-12-19T20:10:42.749702+00:00",
+  "selected_model_mae": 22.206361961513828,
+  "selected_model_rmse": 31.227571966907703,
+  "baseline_mae": 25.783841463414635,
+  "baseline_rmse": 34.736595186465344,
+  "linear_regression_mae": 22.206361961513828,
+  "random_forest_mae": 25.937008732518024,
+  "trained_at_utc": "2026-12-25T20:49:28.376543+00:00",
   "dataset_file": "smogsense_dataset_lahore/training_data.csv",
-  "dataset_rows": 391,
-  "train_rows": 312,
-  "test_rows": 79,
+  "dataset_rows": 409,
+  "train_rows": 327,
+  "test_rows": 82,
   "train_period": [
     "2025-06-12",
-    "2026-09-15"
+    "2026-09-30"
   ],
   "test_period": [
-    "2026-09-16",
-    "2026-12-03"
+    "2026-10-01",
+    "2026-12-21"
   ],
   "test_target_period": [
-    "2026-09-17",
-    "2026-12-04"
+    "2026-10-02",
+    "2026-12-22"
   ],
   "feature_columns": [
     "pm25_daily_avg",
@@ -39,29 +39,50 @@
   "target_column": "target_next_day_pm25",
   "input_format": "pandas DataFrame with exact column names in feature_columns order",
   "station": {
-    "station_name": "Model Town Lahore",
+    "station_name": "Model Town Lahore (combined: Model Town, CD Ground, Model Town A)",
     "location_id": 4568423,
+    "location_ids": [
+      4568423,
+      6135320
+    ],
     "source_name": "OpenAQ",
-    "city": "Lahore"
+    "city": "Lahore",
+    "segments_used": [
+      {
+        "location_id": 4568423,
+        "station_name": "Model Town, CD Ground",
+        "role": "primary",
+        "start": "2025-05-30",
+        "end": "2026-12-05"
+      },
+      {
+        "location_id": 6135320,
+        "station_name": "Model Town A",
+        "role": "same_area_backup",
+        "start": "2026-12-06",
+        "end": "2026-12-22"
+      }
+    ],
+    "build_report": "smogsense_dataset_lahore/build_report.json"
   },
   "versions": {
-    "python": "3.13.18",
-    "scikit-learn": "1.6.1",
+    "python": "3.14.2",
+    "scikit-learn": "1.8.0",
     "joblib": "1.5.3",
-    "pandas": "2.2.3"
+    "pandas": "3.0.2"
   },
   "sample_input": {
-    "pm25_daily_avg": 52.05833333333334,
-    "pm25_yesterday_avg": 43.65833333333333,
-    "pm25_last_3_days_avg": 45.00277777777776,
-    "pm25_last_7_days_avg": 48.26488095238096,
-    "temperature_c": 28.804166666666664,
-    "humidity_percent": 73.58333333333333,
-    "wind_speed_kmh": 4.4875
+    "pm25_daily_avg": 62.65,
+    "pm25_yesterday_avg": 57.0375,
+    "pm25_last_3_days_avg": 56.684722222222206,
+    "pm25_last_7_days_avg": 63.64642857142858,
+    "temperature_c": 28.570833333333336,
+    "humidity_percent": 69.0,
+    "wind_speed_kmh": 3.7291666666666665
   },
-  "sample_expected_prediction": 59.08284054823823,
-  "candidate_file": "models/candidates/model_v1.joblib",
+  "sample_expected_prediction": 73.0416415327843,
+  "candidate_file": "models/candidates/model_v3.joblib",
   "note": "Active model. Approved by Arshi. Backend must load models/active/model.joblib via MODEL_PATH.",
-  "activated_at_utc": "2026-12-19T21:28:54.834639+00:00",
+  "activated_at_utc": "2026-12-25T21:16:08.628811+00:00",
   "active_file": "models/active/model.joblib"
 }

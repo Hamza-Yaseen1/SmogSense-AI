@@ -1,0 +1,86 @@
+{
+  "contract_version": "model_info_v1",
+  "candidate_version": "model_v3",
+  "status": "candidate_pending_review",
+  "selected_by_test_mae": "Linear Regression",
+  "model_description": "StandardScaler + LinearRegression",
+  "selected_model_mae": 22.206361961513828,
+  "selected_model_rmse": 31.227571966907703,
+  "baseline_mae": 25.783841463414635,
+  "baseline_rmse": 34.736595186465344,
+  "linear_regression_mae": 22.206361961513828,
+  "random_forest_mae": 25.937008732518024,
+  "trained_at_utc": "2026-12-25T20:49:28.376543+00:00",
+  "dataset_file": "smogsense_dataset_lahore/training_data.csv",
+  "dataset_rows": 409,
+  "train_rows": 327,
+  "test_rows": 82,
+  "train_period": [
+    "2025-06-12",
+    "2026-09-30"
+  ],
+  "test_period": [
+    "2026-10-01",
+    "2026-12-21"
+  ],
+  "test_target_period": [
+    "2026-10-02",
+    "2026-12-22"
+  ],
+  "feature_columns": [
+    "pm25_daily_avg",
+    "pm25_yesterday_avg",
+    "pm25_last_3_days_avg",
+    "pm25_last_7_days_avg",
+    "temperature_c",
+    "humidity_percent",
+    "wind_speed_kmh"
+  ],
+  "target_column": "target_next_day_pm25",
+  "input_format": "pandas DataFrame with exact column names in feature_columns order",
+  "station": {
+    "station_name": "Model Town Lahore (combined: Model Town, CD Ground, Model Town A)",
+    "location_id": 4568423,
+    "location_ids": [
+      4568423,
+      6135320
+    ],
+    "source_name": "OpenAQ",
+    "city": "Lahore",
+    "segments_used": [
+      {
+        "location_id": 4568423,
+        "station_name": "Model Town, CD Ground",
+        "role": "primary",
+        "start": "2025-05-30",
+        "end": "2026-12-05"
+      },
+      {
+        "location_id": 6135320,
+        "station_name": "Model Town A",
+        "role": "same_area_backup",
+        "start": "2026-12-06",
+        "end": "2026-12-22"
+      }
+    ],
+    "build_report": "smogsense_dataset_lahore/build_report.json"
+  },
+  "versions": {
+    "python": "3.14.2",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "pandas": "3.0.2"
+  },
+  "sample_input": {
+    "pm25_daily_avg": 62.65,
+    "pm25_yesterday_avg": 57.0375,
+    "pm25_last_3_days_avg": 56.684722222222206,
+    "pm25_last_7_days_avg": 63.64642857142858,
+    "temperature_c": 28.570833333333336,
+    "humidity_percent": 69.0,
+    "wind_speed_kmh": 3.7291666666666665
+  },
+  "sample_expected_prediction": 73.0416415327843,
+  "candidate_file": "models/candidates/model_v3.joblib",
+  "note": "Ye candidate hai, active nahi. Arshi ki approval ke baad models/active mein copy hoga."
+}

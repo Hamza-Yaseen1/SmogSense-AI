@@ -1,7 +1,7 @@
 [
   {
     "version": "model_v1",
-    "status": "active",
+    "status": "superseded",
     "trained_at_utc": "2026-12-19T20:10:42.749702+00:00",
     "model_type": "Linear Regression",
     "mae": 20.226241896954956,
@@ -17,8 +17,54 @@
     ],
     "file_saved": true,
     "file": "models/candidates/model_v1.joblib",
-    "previous_status": "candidate_pending_review",
+    "previous_status": "active",
     "activated_at_utc": "2026-12-19T21:28:54.834639+00:00",
+    "active_file": "models/active/model.joblib",
+    "superseded_by": "model_v3",
+    "superseded_at_utc": "2026-12-25T21:16:08.628811+00:00"
+  },
+  {
+    "version": "model_v2",
+    "status": "superseded",
+    "trained_at_utc": "2026-12-25T20:25:50.518172+00:00",
+    "model_type": "Linear Regression",
+    "mae": 22.206361961513828,
+    "baseline_mae": 25.783841463414635,
+    "dataset_rows": 409,
+    "train_period": [
+      "2025-06-12",
+      "2026-09-30"
+    ],
+    "test_period": [
+      "2026-10-01",
+      "2026-12-21"
+    ],
+    "file_saved": true,
+    "file": "models/candidates/model_v2.joblib",
+    "previous_status": "candidate_pending_review",
+    "superseded_by": "model_v3",
+    "superseded_at_utc": "2026-12-25T21:16:08.628811+00:00"
+  },
+  {
+    "version": "model_v3",
+    "status": "active",
+    "trained_at_utc": "2026-12-25T20:49:28.376543+00:00",
+    "model_type": "Linear Regression",
+    "mae": 22.206361961513828,
+    "baseline_mae": 25.783841463414635,
+    "dataset_rows": 409,
+    "train_period": [
+      "2025-06-12",
+      "2026-09-30"
+    ],
+    "test_period": [
+      "2026-10-01",
+      "2026-12-21"
+    ],
+    "file_saved": true,
+    "file": "models/candidates/model_v3.joblib",
+    "previous_status": "candidate_pending_review",
+    "activated_at_utc": "2026-12-25T21:16:08.628811+00:00",
     "active_file": "models/active/model.joblib"
   }
 ]

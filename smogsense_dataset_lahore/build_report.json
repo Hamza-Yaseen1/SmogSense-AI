@@ -1,0 +1,93 @@
+{
+  "generated_at_pkt": "2026-12-26T01:19:22.276275+05:00",
+  "start": "2025-05-30",
+  "target_end": "2026-12-25",
+  "stations": [
+    {
+      "location_id": 4568423,
+      "station_name": "Model Town, CD Ground",
+      "role": "primary",
+      "latitude": 31.491676,
+      "longitude": 74.313288,
+      "files_in_range": 550,
+      "first_file_date": "2025-05-30",
+      "last_file_date": "2026-12-05",
+      "last_reliable_date": "2026-12-05",
+      "reliable_days": 511,
+      "reliable_days_last_30d": 10,
+      "segment_start": "2025-05-30",
+      "segment_end": "2026-12-05",
+      "used_days": 511
+    },
+    {
+      "location_id": 6135320,
+      "station_name": "Model Town A",
+      "role": "same_area_backup",
+      "latitude": 31.4784,
+      "longitude": 74.3238,
+      "files_in_range": 300,
+      "first_file_date": "2025-11-18",
+      "last_file_date": "2026-12-22",
+      "last_reliable_date": "2026-12-22",
+      "reliable_days": 269,
+      "reliable_days_last_30d": 27,
+      "segment_start": "2026-12-06",
+      "segment_end": "2026-12-22",
+      "used_days": 17
+    },
+    {
+      "location_id": 4515157,
+      "station_name": "Barki, Lahore",
+      "role": "emergency_city",
+      "latitude": 31.4591591,
+      "longitude": 74.5396309,
+      "files_in_range": 528,
+      "first_file_date": "2025-06-03",
+      "last_file_date": "2026-12-22",
+      "last_reliable_date": "2026-12-22",
+      "reliable_days": 465,
+      "reliable_days_last_30d": 27,
+      "segment_start": null,
+      "segment_end": null,
+      "used_days": 0
+    }
+  ],
+  "segments_used": [
+    {
+      "location_id": 4568423,
+      "station_name": "Model Town, CD Ground",
+      "role": "primary",
+      "start": "2025-05-30",
+      "end": "2026-12-05"
+    },
+    {
+      "location_id": 6135320,
+      "station_name": "Model Town A",
+      "role": "same_area_backup",
+      "start": "2026-12-06",
+      "end": "2026-12-22"
+    }
+  ],
+  "clean_rows": 528,
+  "clean_range": [
+    "2025-06-03",
+    "2026-12-22"
+  ],
+  "calendar_days": 575,
+  "missing_calendar_days": 47,
+  "weather_missing_excluded_days": 0,
+  "training_rows": 409,
+  "training_range": [
+    "2025-06-12",
+    "2026-12-21"
+  ],
+  "training_target_range": [
+    "2025-06-13",
+    "2026-12-22"
+  ],
+  "emergency_station_used": false,
+  "backup_dir": "c:\\Users\\DELL\\Desktop\\SmogSense-GitHub\\SmogSense-AI\\backups\\dataset_backup_20261226_011915",
+  "warnings": [
+    "Aakhri clean date 2026-12-22 hai, target END 2026-12-25 se pehle ruk gaya (tail gap)."
+  ]
+}
