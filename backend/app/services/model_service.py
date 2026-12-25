@@ -156,7 +156,7 @@ def _first_finite_float(
 
 
 def _first_features(payload: dict[str, Any]) -> list[str] | None:
-    for key in ("features", "feature_names", "feature_columns"):
+    for key in ("feature_columns", "features", "feature_names"):
         value = payload.get(key)
         if isinstance(value, list) and all(
             isinstance(item, str) and item.strip() for item in value

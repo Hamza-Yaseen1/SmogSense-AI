@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class ErrorResponse(BaseModel):
@@ -25,6 +25,9 @@ class CitiesResponse(BaseModel):
 class ObservationPoint(BaseModel):
     date: date
     pm25_daily_avg: float
+    temperature_c: float | None = None
+    humidity_percent: float | None = None
+    wind_speed_kmh: float | None = None
 
 
 class ObservationsResponse(BaseModel):

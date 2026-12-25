@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Secrets and local environment files.
 # Real .env files must never go to GitHub. Example templates are allowed.
 .env
@@ -24,11 +25,41 @@ build/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+=======
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+>>>>>>> backup-frontend-main
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+<<<<<<< HEAD
 # Logs and temporary files
 *.log
 *.tmp
@@ -64,3 +95,14 @@ SmogSense_AI_Project_Brief_Forge_Hack_2026.pdf
 Thumbs.db
 .vscode/
 .idea/
+=======
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+>>>>>>> backup-frontend-main
