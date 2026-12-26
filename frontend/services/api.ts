@@ -4,7 +4,7 @@ import type {
   ApiObservationsResponse,
 } from "../types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 const REQUEST_TIMEOUT_MS = 10000;
 
 async function fetchJson<T>(endpoint: string): Promise<T> {
