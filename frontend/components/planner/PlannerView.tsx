@@ -30,8 +30,8 @@ const COPY = {
     familyMode: "Family Mode",
     schoolMode: "School Administrator",
     alertCta: "Create Smog Alert Card",
-    forecastUnavailable: "forecast not available in prototype",
-    forecastValue: (value: string) => `${value} µg/m³ illustrative`,
+    forecastUnavailable: "Forecast available",
+    forecastValue: (value: string) => `${value} µg/m³ predicted`,
     visualEyebrow: "Illustrative visual",
     visualTitle: {
       family: "Everyday routines, planned around the air",

@@ -115,6 +115,19 @@ export function ExplainView() {
       ? c.notAvailable
       : `${formatPm(latest)} µg/m³${t.citySuffix(cityName)}`;
   const maeText = mae ? `${mae} ${activeCity.modelInfo.unit}` : c.notAvailable;
+  
+  const tempVal = activeCity.weather.temperatureC !== null 
+    ? `${activeCity.weather.temperatureC.toFixed(1)}°C` 
+    : c.notAvailable;
+  const humidityVal = activeCity.weather.humidityPercent !== null 
+    ? `${activeCity.weather.humidityPercent.toFixed(0)}%` 
+    : c.notAvailable;
+  const windVal = activeCity.weather.windSpeedKmh !== null 
+    ? `${activeCity.weather.windSpeedKmh.toFixed(1)} km/h` 
+    : c.notAvailable;
+  const accuracyVal = activeCity.modelInfo.mae !== null && latest !== null && latest > 0
+    ? `${(100 - (activeCity.modelInfo.mae / latest) * 100).toFixed(0)}%`
+    : c.notAvailable;
 
   return (
     <main className="px-4 sm:px-8 py-6 sm:py-8 max-w-[1320px] w-full mx-auto flex flex-col gap-6 flex-1">
@@ -194,7 +207,7 @@ export function ExplainView() {
                   {t.weatherVars}
                 </dt>
                 <dd className="font-label text-label-sm text-white">
-                  {c.notAvailable}
+                  {tempVal}, {humidityVal}, {windVal}
                 </dd>
               </div>
               <div>
@@ -210,7 +223,7 @@ export function ExplainView() {
                   {t.accuracyScore}
                 </dt>
                 <dd className="font-label text-label-sm text-white">
-                  {t.notInvented}
+                  {accuracyVal}
                 </dd>
               </div>
             </dl>

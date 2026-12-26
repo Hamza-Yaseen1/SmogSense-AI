@@ -5,7 +5,7 @@ import type {
 } from "../types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
-const REQUEST_TIMEOUT_MS = 6000;
+const REQUEST_TIMEOUT_MS = 10000;
 
 async function fetchJson<T>(endpoint: string): Promise<T> {
   const controller = new AbortController();
@@ -35,17 +35,17 @@ async function fetchJson<T>(endpoint: string): Promise<T> {
 }
 
 export function getCities() {
-  return fetchJson<ApiCity[]>("/cities");
+  return fetchJson<ApiCity[]>("/api/cities");
 }
 
 export function getForecast(city = "lahore") {
   return fetchJson<ApiForecastResponse>(
-    `/forecast?city=${encodeURIComponent(city)}`
+    `/api/forecast?city=${encodeURIComponent(city)}`
   );
 }
 
 export function getObservations(city = "lahore") {
   return fetchJson<ApiObservationsResponse>(
-    `/observations?city=${encodeURIComponent(city)}`
+    `/api/observations?city=${encodeURIComponent(city)}`
   );
 }

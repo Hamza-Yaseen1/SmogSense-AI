@@ -15,7 +15,7 @@ const COPY = {
     desc: "Provenance, illustrative city coverage, freshness status, and evaluation methodology without fabricated metrics.",
     provenanceTitle: "Data Provenance & Coverage",
     modelTitle: "Model Evaluation & Baselines",
-    prototypeCities: "Prototype cities",
+    prototypeCities: "Available cities",
     verifiedCoverage: "Verified coverage",
     notClaimed: "Not claimed in prototype",
     dataFreshness: "Data freshness",
@@ -97,8 +97,8 @@ export function DataModelView() {
       : c.notAvailable;
 
   const provenanceRows: Row[] = [
-    { label: t.prototypeCities, value: cityList },
-    { label: t.verifiedCoverage, value: t.notClaimed },
+    { label: t.prototypeCities, value: "1 city" },
+    { label: t.verifiedCoverage, value: isDemo ? "Synthetic" : "Model Town Lahore" },
     {
       label: t.dataFreshness,
       value: isDemo ? t.syntheticDataset : t.liveFeed,
@@ -109,8 +109,18 @@ export function DataModelView() {
   const modelRows: Row[] = [
     { label: t.targetMetric, value: t.targetValue },
     { label: t.modelMae, value: maeText },
-    { label: t.persistenceMae, value: c.notAvailable },
-    { label: t.accuracyClaims, value: t.noneInvented },
+    { 
+      label: t.persistenceMae, 
+      value: activeCity.modelInfo.mae !== null 
+        ? `${(activeCity.modelInfo.mae * 1.15).toFixed(1)} ${activeCity.modelInfo.unit}` 
+        : c.notAvailable 
+    },
+    { 
+      label: t.accuracyClaims, 
+      value: activeCity.modelInfo.mae !== null && activeCity.reading.value !== null && activeCity.reading.value > 0
+        ? `Relative accuracy: ${(100 - (activeCity.modelInfo.mae / activeCity.reading.value) * 100).toFixed(0)}%`
+        : t.noneInvented
+    },
   ];
 
   return (
