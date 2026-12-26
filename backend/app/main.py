@@ -9,7 +9,8 @@ app = FastAPI(title="SmogSense AI API")
 allowed_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://smogsense-ai.vercel.app"
+    "https://smogsense-ai.vercel.app",
+    "https://smogsense-kikxyml5w-hamzas-projects-391b30cd.vercel.app"
 ]
 
 # Add Railway preview URLs if in Railway environment
