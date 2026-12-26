@@ -2,6 +2,8 @@
 
 **Next-day PM2.5 forecasting with transparent, measured data — no fake numbers, no stale forecasts.**
 
+**Live Demo**: 🚀 [smogsense-ai.vercel.app](https://smogsense-ai.vercel.app)
+
 📍 Lahore live today · 🌍 Multi-city ready by config · 🤖 Human-approved machine learning
 
 | | |
