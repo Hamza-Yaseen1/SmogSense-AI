@@ -2,7 +2,8 @@
 
 **Next-day PM2.5 forecasting with transparent, measured data — no fake numbers, no stale forecasts.**
 
-**Live Demo**: 🚀 [smogsense-ai.vercel.app](https://smogsense-ai.vercel.app)
+**Live Demo**: 🚀 [smogsense-ai.vercel.app](https://smogsense-ai.vercel.app)  
+**Backend API**: 🚂 [smogsense-ai-production.up.railway.app](https://smogsense-ai-production.up.railway.app)
 
 📍 Lahore live today · 🌍 Multi-city ready by config · 🤖 Human-approved machine learning
 
@@ -58,6 +59,8 @@
 - Full proof: `models/training_report_model_v3.md` (v1/v2 reports kept as history).
 
 ## 🔌 API Endpoints
+
+**Base URL**: `https://smogsense-ai-production.up.railway.app`
 
 | Endpoint | What it returns |
 |---|---|
