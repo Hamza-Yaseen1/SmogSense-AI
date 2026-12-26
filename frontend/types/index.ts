@@ -81,11 +81,17 @@ export interface ApiObservationsResponse {
 
 export interface ApiForecastResponse {
   city: string;
-  target_date: string;
-  predicted_mean: number | null;
-  unit: string;
-  model_name: string | null;
-  mae: number | null;
+  current_pm25?: number;
+  forecast_pm25?: number;
+  forecast_date?: string;
+  target_date?: string;
+  predicted_mean?: number | null;
+  unit?: string;
+  model_version?: string;
+  model_name?: string | null;
+  model_mae?: number;
+  mae?: number | null;
   based_on_data_up_to?: string | null;
   source?: string;
+  recorded_at?: string;
 }
