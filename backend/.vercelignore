@@ -1,0 +1,33 @@
+# Development
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local development
+.env
+.env.*
+!.env.example
+
+# Version control
+.git/
+.gitignore
+
+# Editor
+.vscode/
+.idea/
+
+# Documentation (optional - remove this line if you want HISTORY.md deployed)
+HISTORY.md
+
+# Empty placeholder files (data/models will be populated via environment or external storage)
+data/.gitkeep
+models/.gitkeep

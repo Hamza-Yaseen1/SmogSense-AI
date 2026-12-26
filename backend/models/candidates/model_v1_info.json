@@ -1,0 +1,65 @@
+{
+  "contract_version": "model_info_v1",
+  "candidate_version": "model_v1",
+  "status": "candidate_pending_review",
+  "selected_by_test_mae": "Linear Regression",
+  "model_description": "StandardScaler + LinearRegression",
+  "selected_model_mae": 18.596790584130368,
+  "selected_model_rmse": 26.471027719768603,
+  "baseline_mae": 21.255600958433444,
+  "baseline_rmse": 29.7595107803788,
+  "linear_regression_mae": 18.596790584130368,
+  "random_forest_mae": 20.04284471970832,
+  "trained_at_utc": "2026-12-26T17:31:49.913821+00:00",
+  "dataset_file": "smogsense_dataset_lahore/training_data.csv",
+  "dataset_rows": 509,
+  "train_rows": 407,
+  "test_rows": 102,
+  "train_period": [
+    "2025-06-04",
+    "2026-08-24"
+  ],
+  "test_period": [
+    "2026-08-25",
+    "2026-12-04"
+  ],
+  "test_target_period": [
+    "2026-08-26",
+    "2026-12-05"
+  ],
+  "feature_columns": [
+    "pm25_daily_avg",
+    "pm25_yesterday_avg",
+    "pm25_last_3_days_avg",
+    "pm25_last_7_days_avg",
+    "temperature_c",
+    "humidity_percent",
+    "wind_speed_kmh"
+  ],
+  "target_column": "target_next_day_pm25",
+  "input_format": "pandas DataFrame with exact column names in feature_columns order",
+  "station": {
+    "station_name": "Model Town Lahore",
+    "location_id": 4568423,
+    "source_name": "OpenAQ",
+    "city": "Lahore"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.2",
+    "pandas": "2.3.3"
+  },
+  "sample_input": {
+    "pm25_daily_avg": 63.93181818181818,
+    "pm25_yesterday_avg": 47.3,
+    "pm25_last_3_days_avg": 39.744444444444476,
+    "pm25_last_7_days_avg": 39.287185743862764,
+    "temperature_c": 32.275,
+    "humidity_percent": 66.16666666666667,
+    "wind_speed_kmh": 4.216666666666667
+  },
+  "sample_expected_prediction": 64.80515650323764,
+  "candidate_file": "models/candidates/model_v1.joblib",
+  "note": "Ye candidate hai, active nahi. Arshi ki approval ke baad models/active mein copy hoga."
+}
