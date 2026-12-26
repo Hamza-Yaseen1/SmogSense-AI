@@ -1,7 +1,7 @@
-# Backend Deployment to Railway
+# Backend Deployment to Render
 
 ## Prerequisites
-- Railway account (sign up at https://railway.app)
+- Render account (sign up at https://render.com)
 - GitHub repository with the backend code
 
 ## Deployment Steps
@@ -9,41 +9,57 @@
 ### 1. Push Backend to GitHub
 Make sure your backend code is pushed to your GitHub repository.
 
-### 2. Create New Railway Project
-1. Go to https://railway.app
-2. Click "Start a New Project"
-3. Select "Deploy from GitHub repo"
-4. Choose your repository
-5. Railway will auto-detect the backend directory
+### 2. Create New Web Service on Render
+1. Go to https://dashboard.render.com
+2. Click "New +" button and select "Web Service"
+3. Connect your GitHub repository
+4. Select your `SmogSense-AI` repository
 
-### 3. Configure Railway Service
-If Railway doesn't auto-detect the backend directory:
-1. Go to Settings
-2. Set "Root Directory" to `backend`
-3. Railway will automatically use `requirements.txt` and `Procfile`
+### 3. Configure the Web Service
+Fill in the following settings:
+
+- **Name**: `smogsense-backend` (or any name you prefer)
+- **Region**: Oregon (US West) - closest to your users
+- **Branch**: `master`
+- **Root Directory**: `backend`
+- **Runtime**: Python 3
+- **Build Command**: `pip install -r requirements.txt`
+- **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Instance Type**: Free
 
 ### 4. Environment Variables (Optional)
-No environment variables are required for basic operation.
+No environment variables are required for basic operation. The app will work with default settings.
 
-### 5. Get Your Backend URL
-After deployment:
-1. Go to Settings > Networking
-2. Click "Generate Domain"
-3. Copy the URL (e.g., `https://your-app.up.railway.app`)
+### 5. Deploy
+1. Click "Create Web Service"
+2. Render will automatically build and deploy your backend
+3. Wait for the build to complete (usually 2-5 minutes)
 
-### 6. Update Frontend
-Update the frontend environment variable:
-```bash
-NEXT_PUBLIC_API_BASE_URL=https://your-app.up.railway.app
-```
+### 6. Get Your Backend URL
+After successful deployment:
+- Your backend URL will be: `https://smogsense-backend.onrender.com` (or your chosen name)
+- Copy this URL
+
+### 7. Update Frontend on Vercel
+1. Go to your Vercel project dashboard
+2. Settings > Environment Variables
+3. Add or update: `NEXT_PUBLIC_API_BASE_URL` = `https://your-backend.onrender.com`
+4. Trigger a redeploy of your frontend
 
 ## Testing
 Once deployed, test these endpoints:
-- `https://your-app.up.railway.app/` - Health check
-- `https://your-app.up.railway.app/api/forecast` - PM2.5 forecast
-- `https://your-app.up.railway.app/api/observations` - Historical data
+- `https://your-backend.onrender.com/health` - Should return `{"status": "healthy"}`
+- `https://your-backend.onrender.com/api/forecast` - PM2.5 forecast data
+- `https://your-backend.onrender.com/api/observations` - Historical observations
 
 ## Notes
-- Railway free tier includes 500 hours/month
-- The backend includes the trained model and CSV data
+- Render free tier includes 750 hours/month
+- Free tier services spin down after 15 minutes of inactivity
+- First request after spin-down may take 30-60 seconds (cold start)
+- The backend includes the trained ML model and CSV data
 - CORS is configured to allow requests from your Vercel frontend
+
+## Troubleshooting
+- If build fails, check the logs in Render dashboard
+- Make sure `requirements.txt` is complete
+- Verify the root directory is set to `backend`

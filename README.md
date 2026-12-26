@@ -73,8 +73,8 @@ Display rules: the forecast is fixed for the day and always shows `based_on_date
 
 | Layer | Technology |
 |---|---|
-| Backend | FastAPI (Hamza) |
-| Frontend | Next.js + React + Tailwind CSS + Recharts (Faraz) |
+| Backend | FastAPI (Hamza) · Deployed on Render |
+| Frontend | Next.js + React + Tailwind CSS + Recharts (Faraz) · Deployed on Vercel |
 | Machine learning | scikit-learn, pandas, joblib — exact versions in `requirements_model.txt` |
 | Data | OpenAQ public S3 archive + live API · Open-Meteo Historical Weather API (ERA5) |
 
