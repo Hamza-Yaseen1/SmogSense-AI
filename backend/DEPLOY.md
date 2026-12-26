@@ -1,6 +1,31 @@
-# Backend Deployment to Render
+# Backend Deployment Guide
 
-## Prerequisites
+## 🚂 Recommended: Deploy to Railway
+
+**Follow the detailed Railway deployment guide**: [RAILWAY_DEPLOY.md](./RAILWAY_DEPLOY.md)
+
+Railway is recommended because:
+- ✅ 500 hours/month free tier
+- ✅ Easy GitHub integration
+- ✅ Perfect for FastAPI + ML models
+- ✅ No complex configuration needed
+- ✅ Files included: `railway.json`, `Procfile`, `requirements.txt`
+
+**Quick Start:**
+1. Go to https://railway.app
+2. Deploy from GitHub repo
+3. Select `SmogSense-AI` repository
+4. Set root directory to `backend`
+5. Generate domain and get your URL
+6. Update Vercel frontend with the Railway URL
+
+---
+
+## 🎨 Alternative: Deploy to Render
+
+Render is another great option with similar benefits.
+
+### Prerequisites
 - Render account (sign up at https://render.com)
 - GitHub repository with the backend code
 
