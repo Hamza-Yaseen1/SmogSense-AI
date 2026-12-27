@@ -26,7 +26,7 @@ const notoUrdu = Noto_Naskh_Arabic({
 export const metadata: Metadata = {
   title: "SmogSense AI — Atmospheric Climate Intelligence",
   description:
-    "Weather-responsive next-day PM2.5 forecast, explainability, planning guidance, and shareable smog alert cards for Lahore and Islamabad (illustrative prototype).",
+    "Weather-responsive next-day PM2.5 forecast, explainability, planning guidance, and shareable smog alert cards for Lahore and Islamabad.",
 };
 
 export const viewport = {

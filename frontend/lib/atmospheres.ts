@@ -192,15 +192,12 @@ export const FEATURE_ROUTE_ATMOSPHERE: Record<string, AtmosphereState> = {
   "/planner": "sunset",
   "/alert": "smog",
   "/data": "night",
-  "/states": "cloudy",
   "/urdu": "sunny",
 };
 
 /** Soft neutral mist gradients used by the explainer, planner, and resilience screens. */
 export const MIST_BACKDROPS: Record<string, string> = {
   "/explain":
-    "linear-gradient(158deg, #b4c5d8 0%, #d2dde8 42%, #edf0f3 100%)",
-  "/states":
     "linear-gradient(158deg, #b4c5d8 0%, #d2dde8 42%, #edf0f3 100%)",
   "/planner":
     "linear-gradient(158deg, #bfc4da 0%, #dcdde8 48%, #f1f0f2 100%)",

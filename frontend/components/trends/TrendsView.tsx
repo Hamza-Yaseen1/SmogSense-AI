@@ -26,22 +26,22 @@ const COPY = {
     titleShort: "Trends & City Comparison",
     titleLong: "Historical Trends & City Comparison",
     subtitle:
-      "Synthetic daily mean PM2.5 observations vs next-day forecast. Illustrative cities only.",
+      "Synthetic daily mean PM2.5 observations vs next-day forecast.",
     rangeAria: "Trend range",
     rangeNote: (days: number, synthetic: boolean) =>
       `Showing ${days}-day ${
-        synthetic ? "illustrative" : "latest available"
+        synthetic ? "sample" : "latest available"
       } daily mean (µg/m³) with Day -3 missing-observation gap.`,
     compareTitle: "Lahore vs Islamabad",
     syntheticSample: "(Synthetic Sample)",
-    illustrative: "(Illustrative)",
+    illustrative: "",
     lahoreObs: "Lahore Obs",
     islamabadObs: "Islamabad Obs",
     forecast: "Forecast",
     missingTitle: "Missing-data policy",
     missingBody:
       "Gaps are shown explicitly rather than interpolated so station outages remain transparent.",
-    illustrativeInline: " (Illustrative)",
+    illustrativeInline: "",
     tomorrow: "tomorrow",
     latestObservation: "Latest observation:",
   },
@@ -54,22 +54,22 @@ const COPY = {
     titleShort: "رجحانات اور شہروں کا موازنہ",
     titleLong: "تاریخی رجحانات اور شہروں کا موازنہ",
     subtitle:
-      "مصنوعی یومیہ اوسط PM2.5 مشاہدات بمقابلہ اگلے دن کی پیش گوئی۔ صرف مثالی شہر۔",
+      "مصنوعی یومیہ اوسط PM2.5 مشاہدات بمقابلہ اگلے دن کی پیش گوئی۔",
     rangeAria: "رجحان کی مدت",
     rangeNote: (days: number, synthetic: boolean) =>
       `${days} دن کا ${
-        synthetic ? "مثالی" : "تازہ ترین دستیاب"
+        synthetic ? "نمونہ" : "تازہ ترین دستیاب"
       } یومیہ اوسط (µg/m³) دکھایا جا رہا ہے، دن -3 کے غائب مشاہدے کے وقفے کے ساتھ۔`,
     compareTitle: "لاہور بمقابلہ اسلام آباد",
     syntheticSample: "(مصنوعی نمونہ)",
-    illustrative: "(مثالی)",
+    illustrative: "",
     lahoreObs: "لاہور مشاہدہ",
     islamabadObs: "اسلام آباد مشاہدہ",
     forecast: "پیش گوئی",
     missingTitle: "غائب ڈیٹا کی پالیسی",
     missingBody:
       "وقفے واضح طور پر دکھائے جاتے ہیں، انٹرپولیٹ نہیں کیے جاتے تاکہ اسٹیشن بندش شفاف رہے۔",
-    illustrativeInline: " (مثالی)",
+    illustrativeInline: "",
     tomorrow: "کل",
     latestObservation: "تازہ ترین مشاہدہ:",
   },

@@ -12,7 +12,6 @@ import {
   MapPin,
   Menu,
   Share2,
-  SlidersHorizontal,
   TrendingUp,
   X,
 } from "lucide-react";
@@ -45,7 +44,7 @@ function getActiveKey(pathname: string): NavLink["key"] | null {
   if (pathname.startsWith("/explain")) return "why";
   if (pathname.startsWith("/planner")) return "planner";
   if (pathname.startsWith("/alert")) return "alert";
-  if (pathname.startsWith("/data") || pathname.startsWith("/states"))
+  if (pathname.startsWith("/data"))
     return "data";
   return null;
 }
@@ -146,8 +145,8 @@ function CitySelect({
                 ? city.nameUr
                 : city.name
               : lang === "ur"
-                ? `${city.nameUr} (مثالی)`
-                : `${city.name} (Illustrative)`}
+                ? `${city.nameUr}`
+                : `${city.name}`}
           </option>
         ))}
       </select>
@@ -237,13 +236,6 @@ export function SiteNav() {
               >
                 {langLabel}
               </button>
-              <Link
-                href="/states"
-                className="min-h-[40px] px-3 py-2 rounded-xl sky-pill font-label text-label-sm inline-flex items-center gap-1.5"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span>{c.navStates}</span>
-              </Link>
             </>
           )}
         </div>
@@ -323,14 +315,6 @@ export function SiteNav() {
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-white/20">
               <CitySelect className="flex-1" />
-              <Link
-                href="/states"
-                onClick={() => setMenuOpen(false)}
-                className="min-h-[44px] px-3 py-2 rounded-xl sky-pill font-label text-label-sm inline-flex items-center justify-center gap-1.5"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span>{c.navStates}</span>
-              </Link>
             </div>
           </div>
         )}

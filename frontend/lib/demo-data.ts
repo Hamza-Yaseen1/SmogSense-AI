@@ -142,7 +142,7 @@ function normalizeStationName(station: string | null | undefined): string {
   const value = (station ?? "").trim();
   if (!value) return "Not available";
   if (/model\s*town/i.test(value)) return "Model Town";
-  return value.replace(/\s*\(illustrative\)\s*$/i, "");
+  return value.replace(/\s*\(sample\)\s*$/i, "");
 }
 
 function finiteNumber(value: unknown): number | null {

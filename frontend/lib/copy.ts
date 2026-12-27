@@ -67,8 +67,8 @@ const DATA_TEXT_UR: Record<string, string> = {
   "Backend API": "بیک اینڈ API",
   "Model Town": "ماڈل ٹاؤن",
   "Model Town Lahore": "ماڈل ٹاؤن",
-  "Model Town, Lahore (Illustrative)": "ماڈل ٹاؤن، لاہور (مثالی)",
-  "Islamabad (Illustrative)": "اسلام آباد (مثالی)",
+  "Model Town, Lahore": "ماڈل ٹاؤن، لاہور",
+  "Islamabad": "اسلام آباد",
 };
 
 /** Translate known demo/API placeholder strings while keeping real data intact. */

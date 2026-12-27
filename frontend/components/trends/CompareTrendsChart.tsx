@@ -51,7 +51,7 @@ function yTrend(value: number): number {
 
 function forecastY(value: number | null): number {
   if (value === null) return Y_BOTTOM;
-  // Matches the preview geometry for the illustrative values (156 → 48, 84 → 110).
+  // Matches the preview geometry for the sample values (156 → 48, 84 → 110).
   return Math.max(Y_TOP, Math.min(Y_BOTTOM, 180 - value * 0.846));
 }
 

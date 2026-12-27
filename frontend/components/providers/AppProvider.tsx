@@ -230,7 +230,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             showToast(
               langRef.current === "ur"
                 ? "مثالی نمونہ ڈیٹا مقرر ہے — کوئی لائیو فیڈ منسلک نہیں"
-                : "Illustrative sample data is fixed — no live feed connected."
+                : "Sample data is fixed — no live feed connected."
             );
           }
           return;

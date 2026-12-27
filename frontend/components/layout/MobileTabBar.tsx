@@ -47,7 +47,7 @@ export function MobileTabBar() {
       href: "/data",
       label: lang === "ur" ? "ڈیٹا" : "Data",
       Icon: ClipboardCheck,
-      active: pathname.startsWith("/data") || pathname.startsWith("/states"),
+      active: pathname.startsWith("/data"),
     },
   ];
 

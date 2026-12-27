@@ -30,9 +30,9 @@ const FEATURES = [
 const COPY = {
   en: {
     title: "Explainable AI — Why This Forecast?",
-    desc: "Illustrative model associations and methodology limitations. Associations do not imply proven causal relationships, and no accuracy percentages are invented.",
+    desc: "Model associations and methodology limitations. Associations do not imply proven causal relationships, and no accuracy percentages are invented.",
     badge: "Associations ≠ Proven Causes",
-    importanceTitle: "General Feature Importance (Illustrative)",
+    importanceTitle: "General Feature Importance",
     features: {
       persistence: {
         label: "Recent 24h–72h PM2.5 persistence",
@@ -52,7 +52,7 @@ const COPY = {
       },
     },
     ariaWeight: (label: string, level: string, width: number) =>
-      `${label}: ${level} (${width}% illustrative relative weight)`,
+      `${label}: ${level} (${width}% relative weight)`,
     inputsTitle: "Available Inputs & Validation",
     latestPm: "Latest PM2.5",
     weatherVars: "Weather vars",

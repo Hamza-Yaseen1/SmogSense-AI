@@ -32,7 +32,7 @@ const COPY = {
     alertCta: "Create Smog Alert Card",
     forecastUnavailable: "Forecast available",
     forecastValue: (value: string) => `${value} µg/m³ predicted`,
-    visualEyebrow: "Illustrative visual",
+    visualEyebrow: "Visual",
     visualTitle: {
       family: "Everyday routines, planned around the air",
       school: "A calmer morning for students and staff",

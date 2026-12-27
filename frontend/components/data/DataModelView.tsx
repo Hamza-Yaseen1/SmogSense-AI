@@ -12,7 +12,7 @@ interface Row {
 const COPY = {
   en: {
     title: "Data & Model Transparency",
-    desc: "Provenance, illustrative city coverage, freshness status, and evaluation methodology without fabricated metrics.",
+    desc: "Provenance, city coverage, freshness status, and evaluation methodology without fabricated metrics.",
     provenanceTitle: "Data Provenance & Coverage",
     modelTitle: "Model Evaluation & Baselines",
     prototypeCities: "Available cities",
@@ -28,13 +28,13 @@ const COPY = {
     persistenceMae: "Persistence baseline MAE",
     accuracyClaims: "Accuracy claims",
     noneInvented: "None invented",
-    illustrativeSuffix: " (Illustrative)",
+    illustrativeSuffix: "",
     citySeparator: ", ",
-    fallbackCities: "Lahore, Islamabad (Illustrative)",
+    fallbackCities: "Lahore, Islamabad",
   },
   ur: {
     title: "ڈیٹا اور ماڈل کی شفافیت",
-    desc: "ماخذ، مثالی شہر کی کوریج، تازگی کی حیثیت، اور تشخیصی طریقہ کار بغیر من گھڑت میٹرکس کے۔",
+    desc: "ماخذ، شہر کی کوریج، تازگی کی حیثیت، اور تشخیصی طریقہ کار بغیر من گھڑت میٹرکس کے۔",
     provenanceTitle: "ڈیٹا کا ماخذ اور کوریج",
     modelTitle: "ماڈل کی تشخیص اور بنیادیں",
     prototypeCities: "پروٹوٹائپ کے شہر",
@@ -50,9 +50,9 @@ const COPY = {
     persistenceMae: "برقراری بنیادی MAE",
     accuracyClaims: "درستگی کے دعوے",
     noneInvented: "کوئی من گھڑت نہیں",
-    illustrativeSuffix: " (مثالی)",
+    illustrativeSuffix: "",
     citySeparator: "، ",
-    fallbackCities: "لاہور، اسلام آباد (مثالی)",
+    fallbackCities: "لاہور، اسلام آباد",
   },
 } as const;
 
