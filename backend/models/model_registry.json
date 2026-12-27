@@ -1,7 +1,7 @@
 [
   {
     "version": "model_v1",
-    "status": "candidate_pending_review",
+    "status": "superseded",
     "trained_at_utc": "2026-12-26T17:31:49.913821+00:00",
     "model_type": "Linear Regression",
     "mae": 18.596790584130368,
@@ -17,5 +17,30 @@
     ],
     "file_saved": true,
     "file": "models/candidates/model_v1.joblib"
+  },
+  {
+    "version": "model_v3",
+    "status": "active",
+    "trained_at_utc": "2026-12-25T20:49:28.376543+00:00",
+    "model_type": "Linear Regression",
+    "mae": 22.206361961513828,
+    "baseline_mae": 25.783841463414635,
+    "dataset_rows": 409,
+    "train_rows": 327,
+    "test_rows": 82,
+    "train_period": [
+      "2025-06-12",
+      "2026-09-30"
+    ],
+    "test_period": [
+      "2026-10-01",
+      "2026-12-21"
+    ],
+    "test_target_period": [
+      "2026-10-02",
+      "2026-12-22"
+    ],
+    "file_saved": true,
+    "file": "models/candidates/model_v3.joblib"
   }
 ]

@@ -1,8 +1,9 @@
 fastapi
 uvicorn[standard]
-pandas
-scikit-learn
-joblib
+pandas==3.0.2
+scikit-learn==1.8.0
+joblib==1.5.3
+numpy==2.3.5
 python-dotenv
 pydantic
 httpx
